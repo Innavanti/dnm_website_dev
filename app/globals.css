@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
 @theme {
+  /* --- Fonts --- */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
   /* --- Colors --- */
-  --color-base: var(--color-base);
+  --color-surface-base: var(--color-base);
   --color-form-background: #000;
 
   /* Neutral Group */
@@ -17,7 +20,7 @@
   --color-neutral1-800: var(--color-neutral1-800);
   --color-neutral1-900: var(--color-neutral1-900);
 
-  /* Neutral Group */
+  /* Neutral 2 Group */
   --color-neutral2-50: var(--color-neutral2-50);
   --color-neutral2-100: var(--color-neutral2-100);
   --color-neutral2-200: var(--color-neutral2-200);
@@ -36,8 +39,6 @@
   --color-primary1-700: var(--color-primary1-700);
   --color-primary1-800: var(--color-primary1-800);
   --color-primary1-900: var(--color-primary1-900);
-
-
 
   /* Primary 2 Group */
   --color-primary2-50: var(--color-primary2-50);
@@ -62,17 +63,18 @@
   --color-secondary1-700: var(--color-secundary1-700);
   --color-secondary1-800: var(--color-secundary1-800);
   --color-secondary1-900: var(--color-secundary1-900);
+
   /* Secondary 2 Group */
-  --color-secondary1-50: var(--color-secundary2-50);
-  --color-secondary1-100: var(--color-secundary2-100);
-  --color-secondary1-200: var(--color-secundary2-200);
-  --color-secondary1-300: var(--color-secundary2-300);
-  --color-secondary1-400: var(--color-secundary2-400);
-  --color-secondary1-500: var(--color-secundary2-500);
-  --color-secondary1-600: var(--color-secundary2-600);
-  --color-secondary1-700: var(--color-secundary2-700);
-  --color-secondary1-800: var(--color-secundary2-800);
-  --color-secondary1-900: var(--color-secundary2-900);
+  --color-secondary2-50: var(--color-secundary2-50);
+  --color-secondary2-100: var(--color-secundary2-100);
+  --color-secondary2-200: var(--color-secundary2-200);
+  --color-secondary2-300: var(--color-secundary2-300);
+  --color-secondary2-400: var(--color-secundary2-400);
+  --color-secondary2-500: var(--color-secundary2-500);
+  --color-secondary2-600: var(--color-secundary2-600);
+  --color-secondary2-700: var(--color-secundary2-700);
+  --color-secondary2-800: var(--color-secundary2-800);
+  --color-secondary2-900: var(--color-secundary2-900);
 
   /* Feedback Colors */
   --color-error-50: var(--color-error-50);
@@ -81,16 +83,15 @@
   --color-warning-500: var(--color-warning-500);
   --color-info-500: var(--color-info-500);
 
-  /* --- Animations --- */
-  --animate-spotlight: spotlight 2s ease .75s 1 forwards;
-  --animate-spotlight-v2: spotlightV2 2s ease 1s 1 forwards;
+  /* --- Animations (sped up) --- */
+  --animate-spotlight: spotlight 0.9s ease 0.2s 1 forwards;
+  --animate-spotlight-v2: spotlightV2 0.9s ease 0.25s 1 forwards;
   --animate-fade-in: FadeIn 200ms linear 1;
   --animate-fade-out: FadeOut 200ms linear 1;
-  --animate-slide-left: slideLeft 1s ease forwards;
-  --animate-radar: RadarRotation 5s linear infinite forwards;
+  --animate-slide-left: slideLeft 0.45s ease forwards;
+  --animate-radar: RadarRotation 4s linear infinite forwards;
   --animate-left-scroll: infinite-scroll 15s linear infinite;
-  --animate-upside-down: upsideDown .2s linear forwards;
-
+  --animate-upside-down: upsideDown 0.2s linear forwards;
 }
 
 :root {
@@ -180,238 +181,227 @@
   --color-secundary2-900: #070605;
 }
 
-[data-theme="dark"] {
-  --background: #0a0a0a;
-  --foreground: #ededed;
-
-  --color-base: #121211;
-  /* neutral 1 */
-  --color-neutral1-50: #fefefe;
-  --color-neutral1-100: #fcfcfb;
-  --color-neutral1-200: #fafaf9;
-  --color-neutral1-300: #f8f8f7;
-  --color-neutral1-400: #f7f7f5;
-  --color-neutral1-500: #f5f5f3;
-  --color-neutral1-600: #dfdfdd;
-  --color-neutral1-700: #aeaead;
-  --color-neutral1-800: #878786;
-  --color-neutral1-900: #676766;
-  /* Neutral 2  */
-  --color-neutral2-50: #e6e6e6;
-  --color-neutral2-100: #b0b0b0;
-  --color-neutral2-200: #8a8a8a;
-  --color-neutral2-300: #545454;
-  --color-neutral2-400: #333333;
-  --color-neutral2-500: #000000;
-
-  /* Primary 1 */
-  --color-primary1-50: #e9e8e7;
-  --color-primary1-100: #b9b7b6;
-  --color-primary1-200: #989592;
-  --color-primary1-300: #686460;
-  --color-primary1-400: #4b4641;
-  --color-primary1-500: #1e1812;
-  --color-primary1-600: #1b1610;
-  --color-primary1-700: #15110d;
-  --color-primary1-800: #110d0a;
-  --color-primary1-900: #0d0a08;
-  /* Primary 2 */
-  --color-primary2-50: #f9f2e9;
-  --color-primary2-100: #eed5bc;
-  --color-primary2-200: #e5c19b;
-  --color-primary2-300: #d9a56e;
-  --color-primary2-400: #cf8655;
-  --color-primary2-500: #c77826;
-  --color-primary2-600: #b15f27;
-  --color-primary2-700: #8a4a1f;
-  --color-primary2-800: #6b3918;
-  --color-primary2-900: #522c12;
-
-  /* Secundary 1 */
-  --color-secundary1-50: #e7e7e7;
-  --color-secundary1-100: #b4b4b3;
-  --color-secundary1-200: #90908e;
-  --color-secundary1-300: #5d5d5b;
-  --color-secundary1-400: #3d3d3b;
-  --color-secundary1-500: #0d0d0a;
-  --color-secundary1-600: #0c0c09;
-  --color-secundary1-700: #090907;
-  --color-secundary1-800: #070706;
-  --color-secundary1-900: #050504;
-
-  /* Secundary 2 */
-  --color-secundary2-50: #fffdfb;
-  --color-secundary2-100: #fef8f2;
-  --color-secundary2-200: #fdf5ec;
-  --color-secundary2-300: #fcf0e4;
-  --color-secundary2-400: #fcedde;
-  --color-secundary2-500: #fbe9d6;
-  --color-secundary2-600: #e4d4c3;
-  --color-secundary2-700: #b2a598;
-  --color-secundary2-800: #8a8076;
-  --color-secundary2-900: #69625a;
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* ---------------------------------------- Custom Classes ---------------------------------------- */
-/* >>>>> Title Prologues Class <<<<< */
-h1 {
-  font-size: 1rem;
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* ---------------------------------------- Eyebrow & Headings ---------------------------------------- */
+.eyebrow {
+  font-size: 0.875rem;
   line-height: 1.4;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-primary2-500);
-  width: 100%;
+  font-weight: 500;
 }
-/* sm - Small */
-@media (min-width: 640px) { 
-  h1 {
+
+@media (min-width: 768px) {
+  .eyebrow {
     font-size: 1rem;
   }
 }
-/* md - Medium */
-@media (min-width: 768px) { 
-  h1 {
-    font-size: 1.25rem;
-  }
-}
-/* lg - Large */
-@media (min-width: 1024px) { 
-  h1 {
-    font-size: 1.25rem;
-  }
-}
-/* xl - Extra Large */
-@media (min-width: 1280px) { 
-    h1 {
-    font-size: 1rem;
-  }
 
-}
-/* 2xl - Extra Extra Large */
-@media (min-width: 1536px) {
-   h1 {
-    font-size: 1.25rem;
-  }
- }
-
-/* >>>>>>>>>> Titles Class <<<<<<<<<< */
 h2 {
   font-weight: 600;
-  font-size: 1.25rem;
-  line-height: 1.4;
+  font-size: 1.5rem;
+  line-height: 1.25;
   color: white;
   text-transform: uppercase;
 }
-/* sm - Small */
-@media (min-width: 640px) { 
+
+@media (min-width: 640px) {
   h2 {
-    font-size: 1.875rem; /* text-3xl */
+    font-size: 1.875rem;
   }
 }
-/* md - Medium */
-@media (min-width: 768px) { 
+
+@media (min-width: 768px) {
   h2 {
-    font-size: 2.25rem; /* text-4xl */
+    font-size: 2.25rem;
   }
 }
-/* lg - Large */
-@media (min-width: 1024px) { 
-  h2 {
-    font-size: 2.25rem; /* text-5xl */
-  }
-}
-/* xl - Extra Large */
-@media (min-width: 1280px) { 
+
+@media (min-width: 1280px) {
   h2 {
     font-size: 2.5rem;
   }
 }
-/* 2xl - Extra Extra Large */
-@media (min-width: 1536px) { }
 
+/* ---------------------------------------- Accessible Details Accordion ---------------------------------------- */
+.dnm-accordion details > summary {
+  list-style: none;
+}
+
+.dnm-accordion details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.dnm-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.dnm-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dnm-accordion details::details-content {
+    transition: block-size 0.25s ease-out, content-visibility 0.25s ease-out allow-discrete;
+  }
+}
 
 /* ---------------------------------------- ANIMATIONS ---------------------------------------- */
 @keyframes HoverFrames {
-  from  { transform: translate(0%, 0%); }
-  to    { transform: translate(0%, 2%); }
+  from {
+    transform: translate(0%, 0%);
+  }
+  to {
+    transform: translate(0%, 2%);
+  }
 }
 
 @keyframes OpacityFrames {
-  from  { opacity: 0; }
-  to    { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes upsideDown {
-    from  { transform: rotate(0deg);   }
-    to    { transform: rotate(180deg); }
+  from {
+    transform: rotate(0deg);
   }
+  to {
+    transform: rotate(180deg);
+  }
+}
 
 @keyframes spotlight {
-  0%    {   opacity: 0;   transform: translate(-72%, -62%) scale(0.5);  }
-  100%  {   opacity: 1;   transform: translate(-50%, -40%) scale(1);    }
+  0% {
+    opacity: 0;
+    transform: translate(-72%, -62%) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -40%) scale(1);
+  }
 }
 
 @keyframes slideFromRight {
-  0%    {   opacity: 0;   transform: translate(100%, 0%) ;  }
-  100%  {   opacity: 1;   transform: translate(  0%, 0%) ;  }
+  0% {
+    opacity: 0;
+    transform: translate(30%, 0%);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0%, 0%);
+  }
 }
 
 @keyframes FadeIn {
-  0%   { opacity: 0; }
-  100% { opacity: 1; }
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
 }
 
 @keyframes RadarRotation {
-  0%    {   opacity: 0.0; transform: rotate(0deg);    }
-  20%   {   opacity: 0.7; }
-  60%   {   opacity: 0.7; }
-  80%   {   opacity: 0.0; transform: rotate(180deg);  }
-  100%  {   opacity: 0.0; transform: rotate(0deg);    }
+  0% {
+    opacity: 0;
+    transform: rotate(0deg);
+  }
+  20% {
+    opacity: 0.7;
+  }
+  60% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0;
+    transform: rotate(180deg);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(0deg);
+  }
 }
 
 @keyframes GrowInHorizontal {
-  0%   {  width: 0%;    }
-  100% {  width: 100%;  }
-}
-@keyframes GrowInVertical {
-  0%   {  height: 0%;    }
-  100% {  height: 100%;  }
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
 }
 
-/* >>>>>>>>>> Contact Form Animations <<<<<<<<<< */
+@keyframes GrowInVertical {
+  0% {
+    height: 0%;
+  }
+  100% {
+    height: 100%;
+  }
+}
+
 @keyframes FlashBang {
-  0%    {    opacity: 0.0; transform: scale(0.2, 0.5);    }
-  50%   {    opacity: 1.0; transform: scale(1.5, 2.0); }
-  100%  {    opacity: 0.5; transform: scale(1.0, 1.0);  }
+  0% {
+    opacity: 0;
+    transform: scale(0.6, 0.7);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1, 1.2);
+  }
+  100% {
+    opacity: 0.4;
+    transform: scale(1, 1);
+  }
 }
 
 @keyframes SlideFromBottom {
-  0%    {   opacity: 0;   transform: translate(  0%, 50%) ;  }
-  100%  {   opacity: 1;   transform: translate(  0%,  0%) ;  }
+  0% {
+    opacity: 0;
+    transform: translate(0%, 20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0%, 0%);
+  }
 }
 
 @keyframes ZoomOut {
-  0%    {   transform: scale(120%) ;  }
-  100%  {   transform: scale(100%) ;  }
+  0% {
+    transform: scale(108%);
+  }
+  100% {
+    transform: scale(100%);
+  }
 }
-  
 
-
-
-/* -------------------- FIGMA STYLES -------------------- */
-
-.Title {
-
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 900;
-  font-size: 3.5rem;
-  line-height: 1.2;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

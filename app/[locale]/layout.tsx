@@ -1,19 +1,28 @@
 import "../globals.css";
 import type { Metadata } from "next";
-// 1. Import Inter from next/font/google
 import { Inter } from "next/font/google";
-import { Navbar } from "../components/sections/layout/navbar";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages, getTranslations } from "next-intl/server";
+import {
+  getMessages,
+  getTranslations,
+  setRequestLocale,
+} from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
-import { setRequestLocale } from "next-intl/server";
+import { Navbar } from "../components/sections/layout/navbar";
+import { MobileStickyCta } from "../components/sections/layout/mobileStickyCta";
+import { CookieBanner } from "../components/cookieBanner";
+import { Analytics } from "../components/analytics";
+import { SITE_URL } from "../constants/constants";
 
 const inter = Inter({
   subsets: ["latin"],
-  // Optional: If your template uses a CSS variable to apply fonts, you can add it here:
-  // variable: "--font-inter",
+  variable: "--font-inter",
 });
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 export async function generateMetadata({
   params,
@@ -24,19 +33,29 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "Metadata" });
 
   return {
-    title: t("title"),
-    description: t("description"),
+    metadataBase: new URL(SITE_URL),
+    title: t("home.title"),
+    description: t("home.description"),
     keywords: t.raw("keywords") as string[],
+    alternates: {
+      canonical: `${SITE_URL}/${locale}`,
+      languages: {
+        "es-MX": `${SITE_URL}/es`,
+        "en-US": `${SITE_URL}/en`,
+      },
+    },
     openGraph: {
-      title: t("title"),
-      description: t("description"),
+      title: t("home.title"),
+      description: t("home.description"),
+      url: `${SITE_URL}/${locale}`,
+      siteName: "DNM",
       type: "website",
-      locale: locale,
+      locale: locale === "es" ? "es_MX" : "en_US",
     },
     twitter: {
       card: "summary_large_image",
-      title: t("title"),
-      description: t("description"),
+      title: t("home.title"),
+      description: t("home.description"),
     },
   };
 }
@@ -49,31 +68,25 @@ export default async function RootLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  setRequestLocale(locale);
-  // Ensure that the incoming `locale` is valid
-  if (!routing.locales.includes(locale as any)) {
+
+  if (!(routing.locales as readonly string[]).includes(locale)) {
     notFound();
   }
 
-  // Providing all messages to the client side is the easiest way to
-  // get started, though you can optimize this later.
+  setRequestLocale(locale);
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className="overflow-x-hidden">
-      <head>
-        <meta charSet="utf-8" />
-        <meta
-          name="viewport"
-          content="width= device-width, initial-scale=1.0"
-        />
-      </head>
+    <html lang={locale} className={inter.variable}>
       <body
-        className={`${inter.className}  antialiased bg-black relative overflow-x-hidden `}
+        className={`${inter.className} antialiased bg-black relative overflow-x-clip font-sans`}
       >
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Navbar />
           {children}
+          <MobileStickyCta />
+          <CookieBanner />
+          <Analytics />
         </NextIntlClientProvider>
       </body>
     </html>

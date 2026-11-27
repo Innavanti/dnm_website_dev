@@ -1,58 +1,30 @@
 "use client";
+
 import { useTranslations } from "next-intl";
 import { Compass } from "../../icons/icons";
 import Image from "next/image";
-import { useState, useEffect, useRef } from "react";
+import { useRef } from "react";
+import { useElementIntersectsScreen } from "@/app/hooks/useElementIntersectsScreen";
 
 export const Introduction = () => {
   const t = useTranslations("home.section_introduction");
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const [isIntersected, setIsIntersected] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const { intersecting } = useElementIntersectsScreen(sectionRef);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        // Trigger when 50% of the component is visible
-        if (entry.isIntersecting) {
-          setIsIntersected(true);
-          // Once it triggers, we can stop observing
-          if (sectionRef.current) observer.unobserve(sectionRef.current);
+  const fadeStyle = (delay: number) =>
+    intersecting
+      ? {
+          animation: "OpacityFrames 0.35s ease-out 1 backwards",
+          animationDelay: `${delay}s`,
         }
-      },
-      {
-        threshold: 0.5, // 50% visibility
-      },
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  const AnimationA = {
-    transformOrigin: "50% 60%",
-    animation: "OpacityFrames linear",
-    animationDuration: "2s",
-    animationIterationCount: "1",
-    animationFillMode: "backwards",
-  };
-
-  const AnimationB = {
-    transformOrigin: "50% 60%",
-    animation: "GrowInHorizontal linear",
-    animationDuration: "1.5s",
-    animationIterationCount: "1",
-    animationFillMode: "backwards",
-  };
+      : { opacity: 0 };
 
   const bulletPoints = [
     { icon: <Compass strokeWidth={0.2} size={20} className="w-5 h-5" /> },
     {
       icon: (
         <Image
-          alt="target"
+          alt=""
           height={20}
           width={20}
           src="/icons/chromeWhite.svg"
@@ -63,7 +35,7 @@ export const Introduction = () => {
     {
       icon: (
         <Image
-          alt="target"
+          alt=""
           height={20}
           width={20}
           src="/icons/infinityWhite.svg"
@@ -76,81 +48,63 @@ export const Introduction = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative flex flex-col justify-around items-center gap-7 xl:gap-9 bg-black mx-auto pt-8 pb-20 w-full h-full"
+      className="relative flex flex-col justify-around items-center gap-8 bg-black mx-auto px-5 lg:px-0 py-12 md:py-20 w-full"
     >
-      {/* -------------------- Title -----------------------------   */}
+      {/* Title */}
       <div
-        className="flex flex-col gap-7 md:mr-auto w-full md:w-2/3 lg:w-3/5 text-neutral2-100"
-        style={
-          isIntersected
-            ? { ...AnimationA, animationDelay: "0s" }
-            : { opacity: 0 } // Keep element hidden till animation triggers
-        }
+        className="flex flex-col gap-5 md:mr-auto w-full md:w-4/5 lg:w-3/4 text-neutral2-100"
+        style={fadeStyle(0)}
       >
-        <h2 className="font-semibold text-5xl">
+        <h2 className="font-semibold text-3xl sm:text-4xl lg:text-5xl">
           <span>{t("title.0")}</span>
-          <span className="text-primary2-500">{t("title.1")} </span>
+          <span className="text-primary2-500">{t("title.1")}</span>
           <span>{t("title.2")}</span>
         </h2>
-        <p className="text-xl">{t("paragraph1")}</p>
+        <p className="text-neutral2-300 text-base md:text-xl leading-relaxed">
+          {t("paragraph1")}
+        </p>
       </div>
 
-      {/* -------------------- Decorative divisor ----------------   */}
+      {/* Decorative divider */}
       <div className="mr-auto w-full md:w-1/2 lg:w-3/5 h-0.5">
         <div
-          className="bg-primary2-500/30 h-full"
+          className="bg-primary2-500/40 h-full"
           style={
-            isIntersected
-              ? { ...AnimationB, animationDelay: "0.5s" }
+            intersecting
+              ? {
+                  animation: "GrowInHorizontal 0.4s ease-out 1 backwards",
+                  animationDelay: "0.08s",
+                }
               : { width: 0 }
           }
         />
       </div>
 
-      {/* -------------------- Bullet Points ---------------------   */}
+      {/* Bullet Points */}
       <div
-        className="flex lg:flex-row flex-col gap-10 mb-5 xl:mb-10 w-full h-1/3 text-white"
-        style={
-          isIntersected
-            ? { ...AnimationA, animationDelay: "1s" }
-            : { opacity: 0 }
-        }
+        className="gap-8 grid grid-cols-1 lg:grid-cols-3 w-full text-white"
+        style={fadeStyle(0.12)}
       >
         {bulletPoints.map(({ icon }, index) => (
           <BulletPoint
             key={`bulletPoint-${index}`}
             icon={icon}
-            index={index}
             title={t(`bullet_points.titles.${index}`)}
             text={t(`bullet_points.texts.${index}`)}
           />
         ))}
       </div>
 
-      {/* -------------------- Quote -----------------------------   */}
+      {/* Closing Quote */}
       <div
-        className="flex xl:flex-row flex-col xl:justify-center gap-5 w-fit lg:w-2/3 font-bold text-2xl lg:text-4xl"
-        style={
-          isIntersected
-            ? { ...AnimationA, animationDelay: "1.5s" }
-            : { opacity: 0 }
-        }
+        className="flex sm:flex-row flex-col justify-center items-center gap-2 sm:gap-3 pt-4 w-full font-bold text-2xl lg:text-4xl text-center"
+        style={fadeStyle(0.18)}
       >
-        <p className="ml-auto w-full text-neutral2-100 text-right">
-          <span>{t(`quote1`)}</span>
-        </p>
-
-        <p
-          className="w-full overflow-hidden lg:text-left text-center text-nowrap scroll-bar-none"
-          style={
-            isIntersected
-              ? { ...AnimationB, animationDelay: "2s" }
-              : { opacity: 0 }
-          }
-        >
-          <span>{t(`quote2.0`)}</span>
-          <span className="text-primary2-500">{t(`quote2.1`)}</span>
-        </p>
+        <span className="text-neutral2-100">{t("quote1")}</span>
+        <span>
+          <span className="text-white">{t("quote2.0")}</span>
+          <span className="text-primary2-500">{t("quote2.1")}</span>
+        </span>
       </div>
     </section>
   );
@@ -158,26 +112,26 @@ export const Introduction = () => {
 
 const BulletPoint = ({
   icon,
-  index,
   title,
   text,
 }: {
-  icon: any;
-  index: number;
+  icon: React.ReactNode;
   title: string;
   text: string;
 }) => {
   return (
-    <p className="group relative flex flex-row lg:flex-col gap-4 w-full lg:h-fit">
-      <span className="bg-slate-900 p-2 border-2 border-primary2-500 rounded w-10 h-10 group-hover:-translate-y-2 duration-500 shrink-0">
+    <div className="group relative flex flex-row lg:flex-col items-start gap-4 w-full">
+      <span className="bg-slate-900 p-2.5 border border-primary2-500 rounded-lg w-10 h-10 group-hover:-translate-y-1 transition-transform duration-200 shrink-0">
         {icon}
       </span>
-      <span className="lg:my-auto w-full lg:h-fit font-semibold text-xl lg:text-2xl xl:text-3xl">
-        {title}
-      </span>
-      <span className="my-auto w-full lg:h-fit text-md text-neutral2-500 lg:text-lg">
-        {text}
-      </span>
-    </p>
+      <div className="flex flex-col gap-2">
+        <h3 className="font-semibold text-white text-lg lg:text-2xl">
+          {title}
+        </h3>
+        <p className="text-neutral2-400 text-sm lg:text-base leading-relaxed">
+          {text}
+        </p>
+      </div>
+    </div>
   );
 };

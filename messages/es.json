@@ -1,27 +1,47 @@
 {
   "Metadata": {
-    "title": "DNM | Consultoría y Estrategia de Marca Personal y Empresarial",
-    "description": "Consultoría estratégica para marcas personales y empresariales. Acompañamos a líderes y empresas en su diagnóstico, estrategia y dirección de marca. Define el rumbo de tu negocio con DNM.",
+    "home": {
+      "title": "DNM · Executive Personal Branding para C-Suite | Tu marca, dirigida",
+      "description": "DNM convierte la imagen pública del C-Suite en un activo estratégico de confianza y autoridad. Dirección estratégica con grado fílmico."
+    },
+    "about_us": {
+      "title": "Nosotros · DNM | Brand Direction para C-Suite",
+      "description": "Conoce a DNM y a su equipo: consultora de dirección estratégica de Executive Personal Branding para C-Suite en Latinoamérica."
+    },
+    "privacy": {
+      "title": "Aviso de Privacidad · DNM",
+      "description": "Aviso de Privacidad de DNM sobre el tratamiento de tus datos personales."
+    },
     "keywords": [
+      "executive personal branding",
+      "marca personal C-Suite",
       "consultoría de marca",
-      "estrategia de marca personal",
-      "estrategia de marca empresarial",
       "dirección de marca",
-      "posicionamiento de marca",
-      "branding para líderes",
-      "crecimiento empresarial"
+      "posicionamiento ejecutivo",
+      "brand film",
+      "DNM"
     ]
   },
   "home": {
     "section_hero": {
-      "title": ["Executive personal branding", "para C-suite"],
-      "title-mobile": ["Executive", "personal", "branding para", "C-suite"],
-      "subtitle": "Tu marca, dirigida",
-      "text": "Dirigimos la marca del C-Suite como activo estratégico del negocio. Con disciplina consultiva. Con grado fílmico",
+      "eyebrow": "Executive Personal Branding para C-Suite",
+      "title": "Tu marca, dirigida.",
+      "text": "Dirigimos la marca del C-Suite como activo estratégico del negocio. Con disciplina consultiva. Con grado fílmico.",
       "buttons": ["Agendar diagnóstico", "Ver casos"]
     },
+    "section_problem": {
+      "eyebrow": "El problema",
+      "title": ["Tienes autoridad real. ", "El mercado todavía no la ve."],
+      "paragraph": "Tu negocio funciona y tus resultados existen. Pero tu presencia pública no refleja el nivel real de tu operación, y esa brecha tiene un costo:",
+      "points": [
+        "Licitaciones que se van con competidores menos calificados, pero más visibles.",
+        "Talento ejecutivo que no sabe a quién va a seguir.",
+        "Inversionistas y consejos que te leen por debajo de tu nivel."
+      ],
+      "closing": "DNM no construye autoridad inexistente. Toma la que ya construiste y la convierte en un activo dirigido."
+    },
     "section_introduction": {
-      "title": ["Autoridad adentro. ", "Dirección ", "afuera"],
+      "title": ["Autoridad adentro. ", "Dirección ", "afuera."],
       "paragraph1": "Cada movimiento estratégico del C-Suite consolida autoridad dentro de la empresa. Una marca personal dirigida la convierte en activo público: confianza en el mercado, claridad para el capital, atracción de talento ejecutivo.",
       "bullet_points": {
         "titles": [
@@ -31,163 +51,271 @@
         ],
         "texts": [
           "Cada elemento de la marca personal parte del criterio.",
-          "El liderazgo se traduce en lenguaje visual con grado fílmico",
+          "El liderazgo se traduce en lenguaje visual con grado fílmico.",
           "La marca opera en el tiempo hasta convertirse en activo de negocio."
         ]
       },
       "quote1": "Primero la decisión.",
       "quote2": ["Después la ", "marca."]
     },
-    "section_solutions": {
-      "title-prologue": "SOLUCIONES ESTRATÉGICAS",
-      "title": ["PARA ", "LÍDERES ", "Y ", "EMPRESAS ", "EN CRECIMIENTO"],
-      "title-paragraph": "Cada marca enfrenta decisiones distintas. Definimos soluciones estratégicas según el momento y la dirección que tu marca necesita."
-    },
-    "section_branding": {
-      "branding_titles": ["MARCA PERSONAL", "MARCA EMPRESARIAL"],
-      "branding_subtitles": [
-        "Para lideres que necesitan dirección, no exposición.",
-        "Para empresas que necesitan estructura, no improvisación."
-      ],
-      "branding_texts": [
-        "La estrategia no es igual para todos. Definimos rutas según el tipo de decisión que tu marca debe tomar.",
-        "Negocios en crecimiento que requieren coherencia, alineación interna y dirección estratégica."
-      ],
-      "btn": "EXPLORAR SOLUCIÓN"
+    "section_who_is_it_for": {
+      "eyebrow": "Para quién",
+      "title": ["Trabajamos con quien ", "ya tiene autoridad."],
+      "col1": {
+        "title": "Ejecutivos C-Suite",
+        "text": "CEO, CFO, COO, CMO, CTO y equivalentes en empresas en expansión, cuya presencia pública no acompaña el nivel real de su operación."
+      },
+      "col2": {
+        "title": "Empresas con liderazgo protagónico",
+        "text": "Organizaciones que deciden invertir en la marca personal de su fundador o de su equipo directivo como estrategia corporativa."
+      },
+      "col3": {
+        "title": "No es para ti si…",
+        "items": [
+          "Buscas solo ejecución táctica: pauta, publicaciones o un logo, sin diagnóstico previo.",
+          "Tu proyecto todavía está en fase de validación.",
+          "Tu liderazgo no está dispuesto a ser la cara visible."
+        ]
+      },
+      "note": "Cuando tu liderazgo sostiene también una marca empresarial, el diagnóstico define si ambas deben dirigirse juntas.",
+      "btn": "Agendar diagnóstico"
     },
     "section_method": {
       "title-prologue": "El método DNM",
-      "title": ["Executive personal branding", "en cuatro fases"],
+      "title": ["Executive Personal Branding", "en cuatro fases"],
       "intro1": "Dirigimos la marca del C-Suite con un proceso de cuatro decisiones. Cada fase tiene un propósito, un entregable y un nivel de compromiso. Cada fase prepara la siguiente.",
+      "deliverable_label": "Entregable:",
       "step_titles": [
-        ["Diagnóstico", " estratégico"],
-        ["Estrategia", " de marca"],
-        ["Materialización", " cinematográfica"],
-        ["Dirección", " continua"]
+        ["Diagnóstico", "estratégico"],
+        ["Estrategia", "de marca"],
+        ["Materialización", "cinematográfica"],
+        ["Dirección", "continua"]
       ],
       "step_paragraphs": [
         "Análisis de tu imagen pública como activo de negocio. Auditoría, calibración y mapa de oportunidades.",
         "Sistema de marca personal: posicionamiento, narrativa, sistema verbal y visual.",
         "Producción con grado fílmico: Brand Films, fotografía editorial y sistema de contenidos.",
         "Acompañamiento mensual para sostener la coherencia y dirigir la evolución del sistema."
-      ]
-    },
-    "section_square_banner": {
-      "title-prologue": "Dirección dual",
-      "title": "Tu marca y la de tu empresa, bajo una sola dirección"
+      ],
+      "step_deliverables": [
+        "documento estratégico con diagnóstico, roadmap y dirección creativa.",
+        "documento estratégico de marca y plan de materialización.",
+        "marca operando, lista para tracción.",
+        "marca como activo en operación sostenida."
+      ],
+      "step_badge_0": "Todo proyecto empieza aquí."
     },
     "section_about_us": {
       "title": [
-        "DETRÁS DE CADA MARCA QUE FUNCIONA, HAY UNA ",
-        "DECISIÓN ESTRATÉGICA."
+        "Detrás de cada marca que funciona, hay una ",
+        "decisión estratégica."
       ],
-      "btn": "Quien es DNM"
+      "btn": "Conoce al equipo",
+      "image_alt": "Figura frente a un haz de luz en un espacio arquitectónico"
     },
     "section_estrategic_cases": {
-      "title_prologue": "Casos Estratégicos",
+      "title_prologue": "Casos estratégicos",
       "title": ["Liderazgos ", "dirigidos"],
-      "architect": "Arquitecto",
-      "subtitle": ["Las ", "decisiones ", "prueban el método"],
-      "text": "Cada caso representa un liderazgo de nivel C-Suite cuya marca personal opera como un activo empresarial.",
-      "view_all": "Ver todos los casos",
-      "carousel_cards": {
-        "architect": "Arquitecto",
-        "personal_branding": "Marca Personal",
-        "business_branding": "Marca Corporativa",
-        "card_intros": {
-          "pepe": "Arquitecto fundador con autoría propia en arquitectura residencial premium.",
-          "jgs": "Evolución de identidad técnica hacia una marca de diseño y autoría propia.",
-          "montes_oca": "Liderazgo empresarial mexicano con proyección nacional.",
-          "elite": "Construcción de una marca industrial con presencia regional y posicionamiento de clase mundial.",
-          "gaby": "Liderazgo empresarial en el sector de seguridad privada armada en México.",
-          "sophia": "Golfista profesional certificada por la LPGA y empresaria.",
-          "david": "Consultor estratégico en la industria de las fianzas en México."
+      "subtitle": ["Las ", "decisiones ", "prueban el método."],
+      "text": "Cada caso es un liderazgo cuya marca opera hoy como activo de negocio.",
+      "direction_label": "Dirección DNM",
+      "result_label": "Resultado",
+      "tap_hint": "Ver detalle",
+      "prev": "Anterior",
+      "next": "Siguiente",
+      "cases": [
+        {
+          "id": "montes_oca",
+          "tag": "Marca personal · Liderazgo empresarial",
+          "name": "Luis Montes de Oca",
+          "logo": "",
+          "background_image": "/cases/background_montes1.png",
+          "alt": "Retrato de Luis Montes de Oca, líder empresarial",
+          "profile": "Líder empresarial mexicano con proyección nacional.",
+          "direction": "Dirección estratégica de marca personal.",
+          "result": "Su marca opera como activo de confianza ante el mercado, los medios y su red ejecutiva.",
+          "metric": ""
         },
-        "card_subtitles": {
-          "pepe": "Arquitectura residencial",
-          "jgs": "Arquitectura y diseño",
-          "montes_oca": "Liderazgo empresarial",
-          "elite": "Parques industriales",
-          "gaby": "Autoridad en el sector",
-          "sophia": "Golfista profesional",
-          "david": "Industria de fianzas"
+        {
+          "id": "gaby",
+          "tag": "Marca personal · Seguridad privada",
+          "name": "Gabriela Torres",
+          "logo": "",
+          "background_image": "/cases/background_gaby.png",
+          "alt": "Retrato de Gabriela Torres, liderazgo en seguridad privada",
+          "profile": "Liderazgo empresarial en el sector de seguridad privada armada en México.",
+          "direction": "Dirección de marca personal y humanización estratégica del liderazgo.",
+          "result": "Autoridad en su sector, con una reputación blindada.",
+          "metric": ""
         },
-        "card_descriptions": {
-          "pepe": "Dirección de marca personal. Autoría editorial materializada como referente del sector arquitectónico.",
-          "jgs": "Evolución de una identidad técnica a marca de autoría.",
-          "montes_oca": "Dirección estratégica de marca personal. Activo de confianza en mercado, medios, y red ejecutiva.",
-          "elite": "De operador regional a referente industrial de clase mundial.",
-          "gaby": "Dirección de marca personal. Autoridad del sector reputación blindada y humanización estratégica del liderazgo.",
-          "sophia": "Dirección de marca personal. Autoridad del golf en México, alcance orgánico amplificado y receptividad para patrocinios y eventos",
-          "david": "Dirección de marca personal. Autoridad de la industria de fianzas en México, referencia primera del mercado y voz pública del liderazgo."
+        {
+          "id": "elite",
+          "tag": "Marca corporativa · Parques industriales",
+          "name": "Elite",
+          "logo": "/cases/logo_elite.svg",
+          "background_image": "/cases/background_elite1.png",
+          "alt": "Parque industrial Elite",
+          "profile": "Desarrollador de parques industriales con presencia regional.",
+          "direction": "Construcción de una marca industrial con posicionamiento de clase mundial.",
+          "result": "De operador regional a referente industrial.",
+          "metric": ""
         },
-        "explore": "Explorar caso",
-        "prev": "Anterior",
-        "next": "Siguiente"
-      }
+        {
+          "id": "david",
+          "tag": "Marca personal · Industria de fianzas",
+          "name": "David Elias",
+          "logo": "",
+          "background_image": "/cases/background_david.png",
+          "alt": "Retrato de David Elias, estratega de la industria de fianzas",
+          "profile": "Estratega de la industria de fianzas en México.",
+          "direction": "Dirección de marca personal y de la voz pública de su liderazgo.",
+          "result": "Referencia primera del mercado de fianzas.",
+          "metric": ""
+        },
+        {
+          "id": "sophia",
+          "tag": "Marca personal · Golf y negocios",
+          "name": "Sophia Sheridan",
+          "logo": "",
+          "background_image": "/cases/background_sophia.png",
+          "alt": "Retrato de Sophia Sheridan, golfista profesional LPGA",
+          "profile": "Golfista profesional certificada por la LPGA y empresaria.",
+          "direction": "Dirección de marca personal.",
+          "result": "Autoridad del golf en México, mayor alcance orgánico y más receptividad para patrocinios y eventos.",
+          "metric": ""
+        }
+      ]
     },
     "section_target": {
-      "title": ["Lo que eres merece ", "ser visto"],
-      "subtitle": "Dirigimos la marca que refleja tu verdadero nivel"
+      "title": ["Lo que eres merece ", "ser visto."],
+      "subtitle": "Dirigimos la marca que refleja tu verdadero nivel."
+    },
+    "section_faq": {
+      "eyebrow": "Preguntas frecuentes",
+      "title": [" Claridad antes de ", "empezar."],
+      "items": [
+        {
+          "q": "¿Qué pasa en el Diagnóstico Estratégico?",
+          "a": "Analizamos tu negocio antes de tocar cualquier pieza de marca: modelo de negocio, benchmark de tu sector, cuellos de botella comerciales que vienen de la percepción y pilares de marca. Recibes un documento con diagnóstico, roadmap y dirección creativa propuesta."
+        },
+        {
+          "q": "¿Cuánto cuesta?",
+          "a": "La inversión depende del alcance que define el diagnóstico. La revisamos contigo, con claridad, en la primera conversación."
+        },
+        {
+          "q": "¿También dirigen la marca de mi empresa?",
+          "a": "Sí, cuando el diagnóstico confirma que tu marca personal y la de tu empresa deben dirigirse juntas. Siempre empezamos por tu liderazgo."
+        },
+        {
+          "q": "¿Qué es un Brand Film?",
+          "a": "Una pieza fílmica de 1 a 3 minutos que ancla la confianza y cuenta la historia del líder. Es la prueba pública de que tu empresa, tu liderazgo y tu narrativa hablan el mismo idioma."
+        },
+        {
+          "q": "¿Qué incluye la Dirección Continua?",
+          "a": "Producción mensual de contenido audiovisual, gestión de tu presencia digital, análisis trimestral de tracción y mentoría ejecutiva de marca."
+        },
+        {
+          "q": "¿Trabajan solo en México?",
+          "a": "Trabajamos con C-Suite y empresas en Latinoamérica."
+        }
+      ]
     },
     "section_contact": {
       "title": ["Hablemos sobre la ", "dirección ", "de tu marca"],
-      "subtitle": "Comparte el contexto de tu marca. Con esa información definimos si hay una ruta estratégica para trabajar juntos",
+      "subtitle": "Comparte el contexto de tu marca. Con esa información definimos si hay una ruta estratégica para trabajar juntos.",
       "socials": "También puedes escribirnos por:",
-      "channels": "Otros canales de contacto",
       "form": {
+        "select_placeholder": "Selecciona una opción",
         "labels": {
-          "name": "Nombre",
-          "business_name": "Empresa / Proyecto",
+          "name": "Nombre completo",
+          "business_name": "Empresa",
           "email": "Correo",
+          "whatsapp": "WhatsApp",
+          "country": "País",
           "role": "Tu posición actual",
+          "upcoming_event": "¿Qué evento tienes en los próximos 12 meses?",
           "leadership": "¿Tu liderazgo sostiene también una marca empresarial?",
+          "decision_maker": "¿Quién decide la inversión en tu marca?",
+          "investment_range": "Rango de inversión contemplado",
           "motive": "¿Qué momento de carrera o negocio motiva esta conversación?"
         },
         "placeholders": {
-          "name": "Tu nombre completo",
-          "business_name": "Nombre de tu empresa",
+          "name": "Nombre y apellido",
+          "business_name": "Empresa",
           "email": "tu@empresa.com",
-          "role": "Selecciona una opción",
-          "role_options": [
+          "whatsapp": "+52 55 1234 5678",
+          "motive": "Cuéntanos brevemente…"
+        },
+        "options": {
+          "country": [
+            "México",
+            "Estados Unidos",
+            "Colombia",
+            "Chile",
+            "Perú",
+            "Argentina",
+            "Otro país"
+          ],
+          "role": [
             "CEO o fundador de empresa consolidada",
             "C-Suite ejecutivo (CFO, COO, CMO, CTO)",
-            "Consultor/Director con responsabilidad protagónica",
-            "Profesional con autoridad sectorial demostrable",
-            "Otro perfil - describir en el siguiente campo"
+            "Director con responsabilidad protagónica",
+            "Consultor o profesional independiente",
+            "Otro perfil"
           ],
-          "leadership": "Selecciona una opción",
-          "leadership_options": [
+          "upcoming_event": [
+            "Ronda de inversión o levantamiento de capital",
+            "Expansión o apertura de mercado",
+            "Sucesión o cambio de rol",
+            "Lanzamiento de producto o empresa",
+            "Conferencias, medios o consejos",
+            "Ninguno por ahora"
+          ],
+          "leadership": [
             "Solo mi marca personal",
             "También una marca empresarial",
             "Aún lo estoy evaluando"
           ],
-          "motive": "Cuéntanos brevemente..."
+          "decision_maker": [
+            "Yo decido",
+            "Decido junto con socios o consejo",
+            "La decide otra área"
+          ],
+          "investment_range": [
+            "Prefiero hablarlo en la llamada",
+            "Menos de $15,000 USD",
+            "De $15,000 a $30,000 USD",
+            "Más de $30,000 USD"
+          ]
         },
-        "error": {
-          "nombre": "Favor de llenar el campo 'Nombre' correctamente. ",
-          "empresa": "Favor de llenar el campo 'Empresa / Proyecto' correctamente. ",
-          "correo": "Favor de llenar el campo 'Correo Electrónico' correctamente. ",
-          "rol": "Favor de llenar el campo 'Tu posición actual' correctamente. "
+        "consent": {
+          "prefix": "Al enviar aceptas nuestro ",
+          "link": "Aviso de Privacidad",
+          "suffix": "."
         },
-        "button": "Cotizar diagnóstico",
+        "button": "Agendar diagnóstico",
+        "errors": {
+          "required": "Este campo es obligatorio.",
+          "email": "Escribe un correo válido.",
+          "whatsapp": "Escribe tu número con lada, por ejemplo +52 55 1234 5678.",
+          "submit": "No pudimos enviar tu información. Inténtalo de nuevo o escríbenos por WhatsApp."
+        },
         "success": {
-          "title": "Recibimos tu contexto",
-          "paragraph": "El equipo de DNM evalúa la información compartida y responde en las próximas horas",
-          "accept": "Aceptar"
+          "title": "Gracias, {nombre}.",
+          "lead_a_text": "Por lo que compartiste, el siguiente paso es tu Diagnóstico Estratégico. Elige el horario que mejor te funcione.",
+          "lead_a_fallback_text": "Por lo que compartiste, el siguiente paso es tu Diagnóstico Estratégico. Nuestro equipo te contactará de inmediato para confirmar tu horario, o puedes agendar directo por WhatsApp.",
+          "lead_a_whatsapp_cta": "Confirmar horario por WhatsApp",
+          "lead_bc_text": "Recibimos tu información. Nuestro equipo la revisará y te escribiremos por correo o WhatsApp.",
+          "back_home": "Volver al inicio"
         }
-      },
-      "footer_text": "Todos los derechos reservados."
-    },
-    "section_footer": {
-      "text": "Todos los derechos reservados."
+      }
     }
   },
   "about_us": {
     "section_hero": {
-      "pre-title": "Consultoria y estrategia de marca",
-      "title": ["Detrás de cada decision hay una ", "dirección."],
-      "text": "Somos consultores de marca con un principio claro: pensar, definir y dirigir. En ese orden. Siempre.",
+      "pre-title": "Brand Direction · Executive Personal Branding para C-Suite",
+      "title": ["Detrás de cada decisión hay una ", "dirección."],
+      "text": "DNM existe porque se niega a que la autoridad real de un líder siga siendo invisible para el mercado que la necesita.",
       "buttons": ["Conoce a DNM", "Conoce al equipo"],
       "footer": {
         "meet_us": "Conoce a DNM",
@@ -197,108 +325,166 @@
     },
     "section_whoAreWe": {
       "pre-title": "Quiénes somos",
-      "title": ["Hacemos ", "Criterio. ", "Y de ahi", "marca"],
-      "text": [
-        "DNM ",
-        "es una consultoría de direccion estrategia para marcas personales y empresariales en crecimiento",
-        " Trabajamos con líderes y empresas que ya tienen valor demostrado y necesitan convertirlo en marca con dirección y posicionamiento claro.",
-        "Vendemos criterio. Lo demás se construye desde ahí."
+      "title": ["Hacemos ", "criterio. ", "Y de ahí, ", "marca."],
+      "paragraphs": [
+        {
+          "bold": "DNM ",
+          "rest": "es una consultora de dirección estratégica de Executive Personal Branding para C-Suite."
+        },
+        {
+          "bold": "",
+          "rest": "Diagnosticamos el negocio, definimos el posicionamiento, construimos la narrativa y materializamos la marca con grado fílmico. Acompañamos cada decisión hasta que la marca opera como activo."
+        },
+        {
+          "bold": "",
+          "rest": "Trabajamos con líderes y empresas que ya tienen valor demostrado. No construimos autoridad inexistente: dirigimos la que ya existe."
+        }
       ],
       "bullet_point_0": [
-        "Analizamos",
-        "Tu contexto, tu mercado, tus decisiones actuales."
+        "Analizamos.",
+        "Tu negocio, tu mercado y tus decisiones actuales."
       ],
       "bullet_point_1": [
-        "Definimos",
+        "Definimos.",
         "La dirección que tu marca necesita tomar."
       ],
-      "bullet_point_2": ["Acompañamos", "La implementación de principio a fin."]
+      "bullet_point_2": [
+        "Acompañamos.",
+        "La implementación, de principio a fin."
+      ]
     },
     "section_ourPhilosophy": {
       "pre-title": "Filosofía",
       "title": ["Cuatro creencias que ", "rigen ", "nuestro criterio"],
       "sub-title": "Son los filtros con los que tomamos cada decisión de marca.",
       "cards_info_0": {
-        "title": ["Primero la decisión", "Después la marca"],
-        "text": "Cada elemento visible — logo, sitio, mensaje — responde a una decisión estratégica previa. Cuando la decisión está clara, el diseño la materializa."
+        "title": ["Primero la decisión.", "Después la marca."],
+        "text": "Ningún proyecto empieza con un logo o un calendario de contenidos. Empieza con un diagnóstico de negocio. Cuando la decisión está clara, el diseño la materializa."
       },
       "cards_info_1": {
         "title": ["La marca se", "dirige."],
-        "text": "Construir marca es ejecución. Dirigirla es criterio. DNM opera desde la dirección: definimos qué se construye, por qué y en qué orden."
+        "text": "Construir marca es ejecución. Dirigirla es criterio. Definimos qué se construye, por qué y en qué orden."
       },
       "cards_info_2": {
-        "title": ["El contexto define ", "la estrategia."],
-        "text": "Cada marca enfrenta decisiones distintas según su momento, mercado y madurez. La estrategia se construye desde el contexto real, nunca desde una plantilla."
+        "title": ["Trascender la visión,", "dirigir el resultado."],
+        "text": "No entregamos lo que el cliente pidió: entregamos lo que su negocio necesita."
       },
       "cards_info_3": {
-        "title": ["Coherencia ", "sobre creatividad."],
-        "text": "Una marca clara y consistente se sostiene en el tiempo. Esa es la coherencia que construimos: que cada decisión refuerce a la anterior."
+        "title": ["Grado fílmico", "como estándar."],
+        "text": "Cada retrato, cada Brand Film y cada pieza se produce con la disciplina del cine documental. Lo que no alcanza ese nivel no sale con la firma DNM."
       }
     },
     "section_ourLeadership": {
       "pre-title": "Líderes estratégicos",
-      "title": ["Quienes", "dirigen", "tu marca"],
-      "text": "Detrás de cada decisión hay un equipo con criterio. Profesionales que combinan estrategia, dirección creativa y experiencia sectorial para acompañar marcas en sus decisiones más importantes.",
-
+      "title": ["Quiénes", "dirigen", "tu marca"],
+      "text": "Detrás de cada decisión hay un equipo con criterio: estrategia, dirección creativa y experiencia sectorial para acompañar a los líderes en sus decisiones más importantes.",
       "cards_info": {
         "card_0": {
           "title": "Arq. José Garnica",
           "subtitle": "Fundador",
-          "text": "Arquitecto de formación, estratega por convicción. Ha dirigido marcas del sector arquitectónico, industrial y de liderazgo profesional, convirtiendo trayectoria en posicionamiento. ",
-          "roles": "DIRECCIÓN ESTRATÉGICA · POSICIONAMIENTO DE MARCAS"
-        },
-        "card_1": {
-          "title": "Ing. Javier Martínez",
-          "subtitle": "Co-fundador",
-          "text": "Ingeniero de formación, estratega de sistemas por vocación. Construyendo metodologías de alto rendimiento, cofunda DNM para llevar ese mismo rigor al terreno de la marca: convertir decisiones en identidad con dirección.",
-          "roles": "SISTEMAS DE MARCA · OPERACIONES ESTRATÉGICAS"
+          "text": "Arquitecto de formación y estratega por convicción. Ha dirigido marcas del sector arquitectónico, industrial y de liderazgo empresarial, convirtiendo trayectoria en posicionamiento.",
+          "roles": "Dirección estratégica · Posicionamiento",
+          "alt": "Arq. José Garnica, fundador de DNM"
         }
       }
     },
     "section_OurClientsBanner": {
-      "pre-title": "Empresas & empresarios",
-      "title": "que confían en nosotros"
+      "pre-title": "Empresas y líderes",
+      "title": "Que confían en nosotros"
+    },
+    "section_final_cta": {
+      "title": ["Si tu marca necesita ", "dirección,", " conversemos."],
+      "text": "Comparte el contexto de tu marca. Con esa información definimos si hay una ruta estratégica para trabajar juntos.",
+      "buttons": ["Agendar diagnóstico", "Ver casos estratégicos"]
     }
   },
   "layout": {
     "section_navbar": {
+      "logo_alt": "DNM, ir al inicio",
+      "open_menu": "Abrir menú",
+      "close_menu": "Cerrar menú",
       "options": {
         "aboutUs": "Nosotros",
-        "solutions": "Soluciones",
-        "solutionsList": ["Marca Personal", "Marca Empresarial"],
-        "cases": "Casos",
         "method": "Método",
+        "cases": "Casos",
         "contact": "Contacto"
       },
       "whatsappBtn": "Platiquemos",
-      "languageBtn": "ES"
+      "mobile_cta": "Agendar diagnóstico",
+      "mobile_whatsapp": "Escríbenos por WhatsApp",
+      "sticky_whatsapp_aria": "Escribir por WhatsApp"
     },
     "section_footer": {
-      "title": ["Si tu marca necesita", "dirección", "conversemos"],
-      "text": "Comparte el contexto de tu marca. Con esa información definimos si hay una ruta estratégica para trabajar juntos.",
-      "buttons": ["Agendar un diagnóstico", "Casos estrategicos"],
+      "brand_line": "DNM · Executive Personal Branding para C-Suite.",
+      "links": {
+        "aboutUs": "Nosotros",
+        "method": "Método",
+        "cases": "Casos",
+        "contact": "Contacto"
+      },
+      "privacy": "Aviso de Privacidad",
       "copyright": "Todos los derechos reservados."
+    },
+    "cookie_banner": {
+      "text": "Usamos cookies para medir el uso del sitio y mejorar tu experiencia.",
+      "privacy_link": "Aviso de Privacidad",
+      "accept": "Aceptar",
+      "decline": "Rechazar"
     }
+  },
+  "privacy_notice": {
+    "eyebrow": "Legal",
+    "title": "Aviso de Privacidad Integral",
+    "sections": [
+      {
+        "heading": "1. Responsable.",
+        "body_default": "DNM es responsable del tratamiento de sus datos personales. Contacto: contacto@agenciadnm.com.",
+        "body_with_entity": "{entity} (en adelante, «DNM»){addressPart}, es responsable del tratamiento de sus datos personales. Contacto: contacto@agenciadnm.com."
+      },
+      {
+        "heading": "2. Datos que recabamos.",
+        "body": "A través del formulario de nuestro sitio web, WhatsApp y correo electrónico recabamos: nombre completo, empresa, cargo, correo electrónico, número de teléfono o WhatsApp, país, información sobre su momento profesional o de negocio y, de forma opcional, el rango de inversión que contempla. No recabamos datos personales sensibles."
+      },
+      {
+        "heading": "3. Finalidades principales.",
+        "body": "Sus datos se usan para: (a) contactarle y dar seguimiento a su solicitud; (b) evaluar si existe una ruta estratégica para trabajar juntos y agendar su Diagnóstico Estratégico; (c) preparar propuestas de servicio, y (d) cumplir con la relación contractual, en su caso."
+      },
+      {
+        "heading": "4. Finalidades secundarias.",
+        "body": "Con su autorización, podremos usar sus datos para enviarle contenido sobre dirección de marca y comunicaciones de DNM. Si no desea que sus datos se usen para estas finalidades, escríbanos a contacto@agenciadnm.com. Su negativa no afectará la atención de su solicitud."
+      },
+      {
+        "heading": "5. Transferencias.",
+        "body": "DNM no vende ni comparte sus datos personales con terceros para fines propios de estos. Podremos apoyarnos en proveedores tecnológicos (hospedaje web, correo, agenda y CRM) que tratan los datos por cuenta de DNM y bajo su confidencialidad."
+      },
+      {
+        "heading": "6. Derechos ARCO.",
+        "body": "Usted puede acceder a sus datos, rectificarlos, cancelarlos u oponerse a su tratamiento, así como revocar su consentimiento, enviando una solicitud a contacto@agenciadnm.com con su nombre, un medio para responderle, una identificación y la descripción clara de lo que solicita. Responderemos en los plazos que marca la ley."
+      },
+      {
+        "heading": "7. Cookies y tecnologías de rastreo.",
+        "body": "Nuestro sitio utiliza cookies y herramientas de analítica y publicidad (como Google Analytics y Meta Pixel) para medir el uso del sitio y mejorar nuestras campañas. Puede aceptarlas o rechazarlas en el aviso de cookies del sitio o desactivarlas desde su navegador."
+      },
+      {
+        "heading": "8. Cambios a este aviso.",
+        "body": "Cualquier cambio se publicará en www.agenciadnm.com/es/aviso-de-privacidad."
+      }
+    ],
+    "updated": "Última actualización: abril de 2026."
   },
   "welcome_window": {
     "title": "Bienvenido a DNM",
     "paragraph1": {
-      "text1": "Esto los estás viendo ",
+      "text1": "Esto lo estás viendo ",
       "text2": "solo tú ",
       "text3": "que asististe a la conferencia."
     },
     "paragraph2": {
       "text1": "Cuando quieras comenzar a impulsar tu ",
       "text2": "marca personal ",
-      "text3": "o de tu empresa búscanos en este sitio:"
+      "text3": "o la de tu empresa, búscanos en este sitio:"
     },
-    "link": "https://dnm.com",
-    "paragraph3": {
-      "text1": "Pero el ",
-      "text2": "regalo ",
-      "text3": "que te prometió el arquitecto José Garnica está aquí:"
-    },
-    "btn_gift": "OBTENER REGALO",
+    "link": "https://www.agenciadnm.com",
     "btn_explore": "EXPLORAR DNM"
   }
 }

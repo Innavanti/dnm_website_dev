@@ -3,422 +3,296 @@
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRightUp } from "../../icons/icons";
 import { useElementIntersectsScreen } from "@/app/hooks/useElementIntersectsScreen";
 import { useBreakpoint } from "@/app/hooks/useMediaQuery";
+import { trackEvent } from "@/app/lib/analytics";
+
+interface StrategicCaseItem {
+  id: string;
+  tag: string;
+  name: string;
+  logo: string;
+  background_image: string;
+  alt: string;
+  profile: string;
+  direction: string;
+  result: string;
+  metric?: string;
+}
 
 export const StrategicCases = () => {
   const t = useTranslations("home.section_estrategic_cases");
-
-  // -------------------- Animation when element enters the screen --------------------
-  const sectionRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const { intersecting } = useElementIntersectsScreen(sectionRef);
 
-  const AnimationParameters = {
-    transformOrigin: "50% 60%",
-    animation: "OpacityFrames linear",
-    animationDuration: "2s",
-    animationIterationCount: "1",
-    animationFillMode: "backwards",
-  };
-  // -------------------------------------------------------------------------------
+  useEffect(() => {
+    if (intersecting) {
+      trackEvent("view_casos", { location: "section_cases" });
+    }
+  }, [intersecting]);
+
+  const cases = t.raw("cases") as StrategicCaseItem[];
 
   return (
     <section
-      className="flex flex-col gap-5 lg:gap-12 mx-auto py-10 md:py-20 w-full overflow-hidden"
       ref={sectionRef}
+      className="flex flex-col gap-8 lg:gap-12 mx-auto py-12 md:py-20 w-full overflow-hidden"
+      style={
+        intersecting
+          ? { animation: "OpacityFrames 0.35s ease-out 1 backwards" }
+          : { opacity: 0 }
+      }
     >
-      {/* -------------------- Text content -------------------- */}
-      <div className="flex flex-col justify-center items-center gap-5 m-auto px-5 w-full text-white">
-        {/*  Title Prologue  */}
+      {/* Header */}
+      <div className="flex flex-col justify-center items-center gap-4 mx-auto px-5 w-full text-white">
         <div className="w-full lg:w-4/5">
-          <h1 className="w-full lg:w-4/5">{t("title_prologue")}</h1>
+          <p className="eyebrow">{t("title_prologue")}</p>
         </div>
-        <div
-          className="flex flex-row gap-2 lg:gap-5 w-full lg:w-4/5 text-left lg:text-left"
-          style={
-            intersecting
-              ? { ...AnimationParameters, animationDelay: "0s" }
-              : { opacity: 0 } // Keep element hidden till animation triggers
-          }
-        >
-          <h2 className="p-0 w-3/4 lg:w-full h-min">
-            <p className="p-0 h-min text-primary2-500">{t("title.0")}</p>
-            <p className="h-min text-white">{t("title.1")}</p>
+
+        <div className="flex md:flex-row flex-col justify-between gap-4 md:gap-8 w-full lg:w-4/5">
+          <h2 className="md:w-1/2">
+            <span className="block text-primary2-500">{t("title.0")}</span>
+            <span className="block text-white">{t("title.1")}</span>
           </h2>
-          {/* ----- Paragraph ----- */}
-          <div
-            className="flex flex-col gap-2 lg:gap-5 pt-2 lg:w-4/5"
-            style={
-              intersecting
-                ? { ...AnimationParameters, animationDelay: ".5s" }
-                : { opacity: 0 } // Keep element hidden till animation triggers
-            }
-          >
-            <p className="w-full text-neutral1-500 text-lg lg:text-2xl">
-              <span className="">{t("subtitle.0")}</span>
+
+          <div className="flex flex-col gap-2 md:w-1/2">
+            <p className="text-neutral1-500 text-lg lg:text-2xl font-medium">
+              <span>{t("subtitle.0")}</span>
               <span className="text-primary2-500">{t("subtitle.1")}</span>
-              <span className="">{t("subtitle.2")}</span>
+              <span>{t("subtitle.2")}</span>
             </p>
-            <p className="w-full text-neutral2-500 lg:text-xl">{t("text")}</p>
+            <p className="text-neutral2-300 text-base lg:text-lg">
+              {t("text")}
+            </p>
           </div>
         </div>
       </div>
 
-      {/* -------------------- Carousel -------------------- */}
-      <div
-        className="w-full -red-500"
-        style={
-          intersecting
-            ? { ...AnimationParameters, animationDelay: "1s" }
-            : { opacity: 0 } // Keep element hidden till animation triggers
-        }
-      >
-        <Carousel />
+      {/* Carousel */}
+      <div className="w-full">
+        <Carousel
+          cases={cases}
+          directionLabel={t("direction_label")}
+          resultLabel={t("result_label")}
+          prevLabel={t("prev")}
+          nextLabel={t("next")}
+        />
       </div>
     </section>
   );
 };
 
-// Not scrollable
-const Carousel = () => {
-  // -------------------- Manage current langauge --------------------
-  const t = useTranslations("home.section_estrategic_cases.carousel_cards");
-  // -------------------------------------------------------------------------------
-
-  // -------------------- List of Carousel Cards Content --------------------
-  const carouselCards = [
-    {
-      link: "/",
-      title: `${t(`architect`)} José Garnica`,
-      logo: null,
-      branding: t("personal_branding"),
-      background_image: "/cases/background_garnica1.png",
-      intro: t("card_intros.pepe"),
-      subtitle: t("card_subtitles.pepe"),
-      description: t("card_descriptions.pepe"),
-    },
-    {
-      link: "/",
-      title: null,
-      logo: "cases/logo_jgs.svg",
-      branding: t("business_branding"),
-      background_image: "/cases/background_jgs1.png",
-      intro: t("card_intros.jgs"),
-      subtitle: t("card_subtitles.jgs"),
-      description: t("card_descriptions.jgs"),
-    },
-
-    {
-      link: "/",
-      title: `Gabriela Torres`,
-      logo: null,
-      branding: t("personal_branding"),
-      background_image: "/cases/background_gaby.png",
-      intro: t("card_intros.gaby"),
-      subtitle: t("card_subtitles.gaby"),
-      description: t("card_descriptions.gaby"),
-    },
-
-    {
-      link: "/",
-      title: null,
-      logo: "/cases/logo_elite.svg",
-      background_image: "/cases/background_elite1.png",
-      branding: t("business_branding"),
-      intro: t("card_intros.elite"),
-      subtitle: t("card_subtitles.elite"),
-      description: t("card_descriptions.elite"),
-    },
-    {
-      link: "/",
-      title: "Luis Montes de Oca",
-      logo: null,
-      branding: t("personal_branding"),
-      background_image: "/cases/background_montes1.png",
-      intro: t("card_intros.montes_oca"),
-      subtitle: t("card_subtitles.montes_oca"),
-      description: t("card_descriptions.montes_oca"),
-    },
-    {
-      link: "/",
-      title: `Sophia Sheridan`,
-      logo: null,
-      branding: t("personal_branding"),
-      background_image: "/cases/background_sophia.png",
-      intro: t("card_intros.sophia"),
-      subtitle: t("card_subtitles.sophia"),
-      description: t("card_descriptions.sophia"),
-    },
-    {
-      link: "/",
-      title: `David Elias`,
-      logo: null,
-      branding: t("personal_branding"),
-      background_image: "/cases/background_david.png",
-      intro: t("card_intros.david"),
-      subtitle: t("card_subtitles.david"),
-      description: t("card_descriptions.david"),
-    },
-  ];
-  // -------------------------------------------------------------------------------
-
-  // -------------------- Handle Carousel Navigation --------------------
+const Carousel = ({
+  cases,
+  directionLabel,
+  resultLabel,
+  prevLabel,
+  nextLabel,
+}: {
+  cases: StrategicCaseItem[];
+  directionLabel: string;
+  resultLabel: string;
+  prevLabel: string;
+  nextLabel: string;
+}) => {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const handlePrev = () => {
-    if (currentSlide < 1) {
-      setCurrentSlide(0);
-      return;
-    }
-    setCurrentSlide(currentSlide - 1);
-  };
-  const handleNext = () => {
-    if (size === "sm" && currentSlide > carouselCards.length - 1) {
-      setCurrentSlide(carouselCards.length - 1);
-      return;
-    } else if (size === "md" && currentSlide > carouselCards.length - 3) {
-      return;
-    } else if (size === "lg" && currentSlide > carouselCards.length - 5) {
-      return;
-    } else {
-      setCurrentSlide(currentSlide + 1);
-    }
-  };
-  // -------------------------------------------------------------------------------
-
-  // -------------------- Handle Carousel Responsiveness --------------------
+  const [expandedId, setExpandedId] = useState<string | null>(null);
   const size = useBreakpoint();
-  let blockButtonNext = false;
-  if (size === "sm" && currentSlide >= carouselCards.length - 1) {
-    blockButtonNext = true;
-  } else if (size === "md" && currentSlide >= carouselCards.length - 2) {
-    blockButtonNext = true;
-  } else if (size === "lg" && currentSlide >= carouselCards.length - 4) {
-    blockButtonNext = true;
-  }
-  // -------------------------------------------------------------------------------
+
+  const visibleCount = size === "lg" ? 3 : size === "md" ? 2 : 1;
+  const maxSlide = Math.max(0, cases.length - visibleCount);
+  const clampedSlide = Math.min(currentSlide, maxSlide);
+
+  const handlePrev = () => {
+    setCurrentSlide(Math.max(0, clampedSlide - 1));
+  };
+
+  const handleNext = () => {
+    setCurrentSlide(Math.min(maxSlide, clampedSlide + 1));
+  };
+
+  const blockButtonNext = clampedSlide >= maxSlide;
 
   return (
-    <div className="relative flex flex-col gap-5 w-full overflow-hidden -blue-500">
+    <div className="relative flex flex-col gap-6 px-3 sm:px-5 lg:px-8 w-full overflow-hidden">
       <div
-        className={`flex flex-row gap-0  overflow-x-visible duration-500 w-[700%] md:w-[350%] lg:w-[175%]`}
+        className="flex flex-row transition-transform duration-300 ease-out"
         style={{
-          transform: `translateX(-${currentSlide * (100 / carouselCards.length)}%)`,
+          width: `${(cases.length / visibleCount) * 100}%`,
+          transform: `translateX(-${clampedSlide * (100 / cases.length)}%)`,
         }}
       >
-        {/* -------------------- Carousel Cards --------------------  */}
-        {carouselCards.map((slide, index) => (
+        {cases.map((item) => (
           <div
-            key={`method-card-${index}`}
-            className={`relative aspect-2/4 transition-transform duration-500 ease-in-out `}
-            style={{ width: `${100 / carouselCards.length}%` }}
+            key={`strategic-case-${item.id}`}
+            className="px-2"
+            style={{ width: `${100 / cases.length}%` }}
           >
             <CarouselCard
-              // Card Cover
-              title={slide.title}
-              logo={slide.logo}
-              intro={slide.intro}
-              branding_type={slide.branding}
-              background_image={slide.background_image}
-              // Card Body
-              subtitle={slide.subtitle}
-              description={slide.description}
-              explore_text={t(`explore`)}
-              link={slide.link}
+              item={item}
+              directionLabel={directionLabel}
+              resultLabel={resultLabel}
+              isExpanded={expandedId === item.id}
+              onToggle={() =>
+                setExpandedId((prev) => (prev === item.id ? null : item.id))
+              }
             />
           </div>
         ))}
       </div>
-      {/* -------------------- Carousel Slider --------------------  */}
-      <div className="flex flex-row justify-center gap-2 bg-green-500/0">
+
+      {/* Slider Controls */}
+      <div className="flex flex-row justify-center items-center gap-4 pt-2">
         <button
+          type="button"
           onClick={handlePrev}
-          className={`flex flex-row gap-2 duration-500 cursor-pointer ${currentSlide == 0 ? "opacity-50 pointer-events-none" : ""}`}
+          disabled={clampedSlide === 0}
+          className={`flex flex-row items-center gap-2 px-3 py-1.5 text-sm transition-opacity duration-200 cursor-pointer ${
+            clampedSlide === 0 ? "opacity-40 pointer-events-none" : "text-white hover:text-primary2-400"
+          }`}
         >
           <Image
-            src={"/icons/arrow-up.svg"}
-            width={15}
-            height={15}
-            alt="previous"
-            className="my-auto rotate-90"
+            src="/icons/arrow-up.svg"
+            width={14}
+            height={14}
+            alt=""
+            className="rotate-90"
           />
-          <span>{t("prev")} </span>
+          <span>{prevLabel}</span>
         </button>
 
-        <div className="flex flex-row justify-center gap-1 bg-green-500/0">
-          {carouselCards.map((_, index) => (
-            <CarouselStep
-              key={`method-carousel-${index}`}
-              index={index}
-              step={currentSlide}
-              setStep={setCurrentSlide}
-              size={size}
-            />
-          ))}
+        <div className="flex flex-row items-center gap-1.5">
+          {Array.from({ length: maxSlide + 1 }, (_, index) => {
+            const isActive = clampedSlide === index;
+            return (
+              <button
+                key={`case-dot-${index}`}
+                type="button"
+                aria-label={`Slide ${index + 1}`}
+                onClick={() => setCurrentSlide(index)}
+                className={`rounded-full h-2 transition-all duration-200 cursor-pointer ${
+                  isActive ? "w-8 bg-primary2-500" : "w-3 bg-slate-500/40"
+                }`}
+              />
+            );
+          })}
         </div>
+
         <button
+          type="button"
           onClick={handleNext}
-          className={`flex flex-row gap-2 duration-500 cursor-pointer ${blockButtonNext ? "opacity-50 pointer-events-none" : ""}`}
+          disabled={blockButtonNext}
+          className={`flex flex-row items-center gap-2 px-3 py-1.5 text-sm transition-opacity duration-200 cursor-pointer ${
+            blockButtonNext ? "opacity-40 pointer-events-none" : "text-white hover:text-primary2-400"
+          }`}
         >
-          {t("next")}
+          <span>{nextLabel}</span>
           <Image
-            src={"/icons/arrow-up.svg"}
-            width={15}
-            height={15}
-            alt="previous"
-            className={`my-auto -rotate-90 `}
+            src="/icons/arrow-up.svg"
+            width={14}
+            height={14}
+            alt=""
+            className="-rotate-90"
           />
         </button>
       </div>
     </div>
-  );
-};
-
-const CarouselStep = ({
-  index,
-  step,
-  setStep,
-  size,
-}: {
-  index: number;
-  step: number;
-  setStep: any;
-  size: string;
-}) => {
-  let isActive = false;
-  if (size === "sm" && step == index) {
-    isActive = true;
-  } else if (size === "md" && (step === index || index === step + 1)) {
-    isActive = true;
-  } else if (
-    size === "lg" &&
-    (step === index ||
-      index === step + 1 ||
-      index === step + 2 ||
-      index === step + 3)
-  ) {
-    isActive = true;
-  }
-  return (
-    <div
-      onClick={() => {
-        setStep(index);
-      }}
-      className={`rounded-full h-1.5 my-auto duration-500 ${isActive ? "w-10 bg-primary2-500 " : "w-5 bg-slate-500/40  "}`}
-    />
   );
 };
 
 const CarouselCard = ({
-  // Card Cover
-  title,
-  logo,
-  intro,
-  branding_type,
-  background_image,
-  // Card Body
-  subtitle,
-  description,
-  explore_text,
-  link,
+  item,
+  directionLabel,
+  resultLabel,
+  isExpanded,
+  onToggle,
 }: {
-  title: string | null;
-  logo: string | null;
-  intro: string;
-  branding_type: string;
-  background_image: string;
-
-  subtitle: string;
-  description: string;
-  explore_text: string;
-  link: string;
+  item: StrategicCaseItem;
+  directionLabel: string;
+  resultLabel: string;
+  isExpanded: boolean;
+  onToggle: () => void;
 }) => {
-  const [isSelected, setIsSelected] = useState(false);
   return (
-    <div className="group relative w-full h-full overflow-hidden text-white align-middle">
-      {/* -------------------- Background Image --------------------  */}
+    <article
+      onClick={onToggle}
+      className="group relative flex flex-col justify-between border border-white/15 hover:border-primary2-500/60 rounded-2xl w-full min-h-[480px] sm:min-h-[520px] overflow-hidden text-white transition-colors duration-200 cursor-pointer"
+    >
+      {/* Background Portrait */}
       <Image
-        src={`${background_image}`}
-        width={1000}
-        height={1000}
-        alt={`background-image-${link}`}
-        className="top-0 absolute group-hover:blur-xs group-hover:brightness-[.35] group-hover:grayscale-100 w-full h-full group-hover:scale-110 duration-500"
-        style={{ objectFit: "cover" }}
+        src={item.background_image}
+        width={900}
+        height={1100}
+        alt={item.alt}
+        className={`inset-0 absolute w-full h-full object-cover transition-transform duration-300 ${
+          isExpanded ? "scale-105" : "group-hover:scale-105"
+        }`}
       />
-      {/* -------------------- Cover --------------------  */}
-      <div className="top-0 relative bg-linear-to-b from-black via-transparent to-transparent group-hover:opacity-0 p-5 md:p-2 lg:p-5 h-full duration-500 pointer-events-none">
-        {/* Black Gradient  */}
-        <div className="top-0 left-0 absolute bg-linear-to-b from-black via-black to-transparent w-full h-20" />
 
-        {/* Title | Logo  */}
-        <div className="relative flex flex-col items-start mb-2 w-full h-16">
-          {title && (
-            <p className="flex flex-col gap-2 my-auto w-full md:text-md text-lg lg:text">
-              <span className="font-bold">{title}</span>
-            </p>
-          )}
-
-          {logo && (
-            <Image
-              src={logo}
-              width={250}
-              height={250}
-              alt={`logo-${logo}`}
-              className="mr-auto p-2 w-auto h-full"
-            />
-          )}
-        </div>
-        {/* Subtitle  */}
-        <div className="relative w-full">
-          <p className="flex flex-col gap-2 w-full text-sm">
-            <span>{intro}</span>
-          </p>
-        </div>
-      </div>
-
-      {/* -------------------- Hover Info --------------------  */}
+      {/* Balanced 45% overlay so portrait and #F5F5F3 name remain clearly legible */}
       <div
-        className={`top-0 text-neutral2-500 cursor-pointer absolute flex flex-col gap-10 group-hover:opacity-100 opacity-0  p-7 py-20 my-auto h-full duration-500 justify-center `}
-      >
-        {/* Branding Category  */}
-        <p className="w-full text-primary2-500 text-2xl text-center uppercase">
-          <span>{branding_type}</span>
-        </p>
+        aria-hidden="true"
+        className={`inset-0 absolute transition-colors duration-300 ${
+          isExpanded
+            ? "bg-black/80"
+            : "bg-linear-to-t from-black/85 via-black/45 to-black/40 group-hover:bg-black/75"
+        }`}
+      />
 
-        <div className="flex flex-col gap-3">
-          {/* Title | Logo  */}
-          <div className="flex mx-auto w-4/5">
-            {title && (
-              <p className="flex flex-col gap-2 my-auto w-full font-bold text-lg md:text-3xl text-center">
-                <span>{title}</span>
-              </p>
-            )}
+      {/* Top Section: Tag + Name/Logo + Profile */}
+      <div className="z-10 relative flex flex-col gap-2.5 p-6">
+        <span className="font-medium text-primary2-400 text-xs uppercase tracking-wider">
+          {item.tag}
+        </span>
 
-            {logo && (
-              <Image
-                src={logo}
-                width={250}
-                height={250}
-                alt={`logo-${logo}`}
-                className="my-auto h-20"
-                style={{ objectFit: "contain" }}
-              />
-            )}
+        {item.logo ? (
+          <div className="flex items-center gap-3 py-1">
+            <Image
+              src={item.logo}
+              width={140}
+              height={48}
+              alt={item.name}
+              className="w-auto h-9 object-contain"
+            />
           </div>
-          {/* Subtitle  */}
-          <div className="w-full">
-            <p className="flex flex-col gap-2 w-full text-md md:text-lg">
-              <span className="w-full text-center">{subtitle}</span>
-            </p>
-          </div>
-        </div>
+        ) : (
+          <h3
+            className="font-bold text-2xl md:text-3xl leading-tight"
+            style={{ color: "#F5F5F3" }}
+          >
+            {item.name}
+          </h3>
+        )}
 
-        <div className="w-full">
-          <p className="flex flex-col gap-2 w-full text-xs md:text-sm">
-            <span className="w-full text-center">{description}</span>
+        <p className="text-neutral1-600 text-sm leading-snug">{item.profile}</p>
+      </div>
+
+      {/* Bottom Section: Direction + Concrete Result + Optional Metric (Always visible & crystal clear!) */}
+      <div className="z-10 relative flex flex-col gap-3 bg-black/65 backdrop-blur-xs m-4 p-5 border border-white/10 rounded-xl">
+        <div>
+          <span className="block font-semibold text-primary2-400 text-[11px] uppercase tracking-wider">
+            {directionLabel}
+          </span>
+          <p className="mt-0.5 text-neutral1-500 text-sm leading-snug">
+            {item.direction}
           </p>
         </div>
+
+        <div className="pt-2 border-t border-white/10">
+          <span className="block font-semibold text-primary2-400 text-[11px] uppercase tracking-wider">
+            {resultLabel}
+          </span>
+          <p className="mt-0.5 font-medium text-[#F5F5F3] text-sm leading-snug">
+            {item.result}
+          </p>
+        </div>
+
+        {item.metric && item.metric.trim() !== "" && (
+          <div className="bg-primary2-500/20 mt-1 px-3 py-1.5 border border-primary2-500/40 rounded-lg w-fit font-semibold text-primary2-200 text-xs">
+            {item.metric}
+          </div>
+        )}
       </div>
-    </div>
+    </article>
   );
 };

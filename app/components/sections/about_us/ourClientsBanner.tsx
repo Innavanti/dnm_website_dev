@@ -1,83 +1,63 @@
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import Link from "next/link";
+
+const CLIENT_LOGOS = [
+  { file: "elite", alt: "Elite" },
+  { file: "gabriela_torres", alt: "Gabriela Torres" },
+  { file: "l_m_de_oca", alt: "Luis Montes de Oca" },
+];
 
 export const OurClientsBanner = () => {
   const t = useTranslations("about_us.section_OurClientsBanner");
 
   return (
-    <section className="relative flex flex-col justify-around items-center gap-7 xl:gap-9 bg-primary1-900 mx-auto px-0 py-20 w-full h-full">
-      {/* ----------  Top ----------   */}
-      <div className="flex flex-col justify-between gap-5 w-full text-white">
-        <h1
-          className="w-full text-center"
-          style={{
-            fontSize: "1.5rem",
-          }}
-        >
-          <span className="md:text-2xl">{t("pre-title")}</span>
-        </h1>
-        <p className="w-full md:text-5xl text-center uppercase">{t("title")}</p>
+    <section className="relative flex flex-col justify-around items-center gap-8 bg-primary1-900 mx-auto py-16 md:py-20 w-full overflow-hidden">
+      <div className="flex flex-col gap-3 px-5 w-full text-white text-center">
+        <p className="eyebrow">{t("pre-title")}</p>
+        <h2>{t("title")}</h2>
       </div>
 
-      {/* ---------- Banner ----------   */}
-      <div className="flex flex-row w-full overflow-visible text-white scale-200 md:scale-100">
-        <BannerContent />
-        <BannerContent />
+      {/* Contained infinite marquee — overflow-hidden prevents mobile layout blowout (Ficha 02 & 08) */}
+      <div className="relative flex flex-row w-full overflow-hidden">
+        <BannerTrack />
+        <BannerTrack ariaHidden />
       </div>
     </section>
   );
 };
 
-const BannerContent = ({}: {}) => {
-  const images = [
-    "a_j_garnica",
-    "elite",
-    "gabriela_torres",
-    "jgs",
-    "l_m_de_oca",
-  ];
-  const imagesAttributes = {
-    width: 1000,
-    height: 200,
-  };
+const BannerTrack = ({ ariaHidden = false }: { ariaHidden?: boolean }) => {
+  const repeated = [...CLIENT_LOGOS, ...CLIENT_LOGOS];
 
   return (
     <div
-      className="flex flex-row justify-around px-0 border-red-500 w-full text-white"
+      aria-hidden={ariaHidden || undefined}
+      className="flex flex-row justify-around items-center gap-10 px-5 min-w-full shrink-0"
       style={{
-        animationName: "ourClientsBannerSlide",
-        animationDuration: "20s",
-        animationIterationCount: "infinite",
-        animationTimingFunction: "linear",
-        flexShrink: 0,
-        flexGrow: 1,
+        animation: "ourClientsBannerSlide 16s linear infinite",
       }}
     >
       <style>
         {`
-          @keyframes ourClientsBannerSlide 
-          {
-              0%    { transform: translateX(0%);      }
-              100%  { transform: translateX(-100%);   }
+          @keyframes ourClientsBannerSlide {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
           }
-          `}
+        `}
       </style>
-      {images.map((image, index) => (
+      {repeated.map((client, index) => (
         <div
-          className="relative border-green-500 w-1/6"
-          key={"Client-image" + index}
+          className="flex justify-center items-center w-36 sm:w-44 md:w-52 shrink-0"
+          key={`client-logo-${client.file}-${index}`}
         >
           <Image
-            src={`/clients/${image}.svg`}
-            alt={image}
-            key={index + "A"}
-            {...imagesAttributes}
-            style={{
-              flexShrink: 0,
-              flexGrow: 1,
-            }}
-            className={` border-blue-500 w-full h-20  ${image === "elite" && "p-3"} ${image === "jgs" && "p-2"} ${image === "a_j_garnica" && "p-2"}`}
+            src={`/clients/${client.file}.svg`}
+            alt={ariaHidden ? "" : client.alt}
+            width={240}
+            height={80}
+            className={`w-full h-14 md:h-16 object-contain ${
+              client.file === "elite" ? "p-2" : ""
+            }`}
           />
         </div>
       ))}

@@ -1,140 +1,107 @@
 "use client";
+
 import Image from "next/image";
-import { ArrowRightDown, ArrowSimpleDown, LongArrow } from "../../icons/icons";
-import { Modal } from "../../modal";
-import { useEffect, useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
-import { useSearchParams } from "next/navigation"; // Use 'next/navigation' for App Router
 import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { ArrowSimpleDown, LongArrow } from "../../icons/icons";
 import NoiseBackground from "../../noiseBackground";
 import GlowBackground from "../../glowBackground";
-import { BiArrowFromLeft, BiArrowToRight } from "react-icons/bi";
-import { PiArrowRightThin } from "react-icons/pi";
+import { ConferenceModalTrigger } from "../../conferenceModalTrigger";
+
+const fastFade = (delaySeconds: number) => ({
+  animation: "OpacityFrames 0.35s ease-out 1 backwards",
+  animationDelay: `${delaySeconds}s`,
+});
 
 export const AboutUsHero = () => {
   const t = useTranslations("about_us.section_hero");
-  const locale = useLocale();
-  const leadershipLink = `/${locale}/about_us#section-leadership`;
-  const whoWeAreLink = `/${locale}/about_us#section-who-we-are`;
 
-  // -------------------- Check if the link comes from a conference url --------------------
-  const [showModal, setShowModal] = useState(false); // If it comes from a conference url, show the modal
-  const searchParams = useSearchParams();
-  useEffect(() => {
-    // Check if the specific query param exists
-    const conferenceId = searchParams.get("conference-id");
-
-    if (conferenceId) {
-      setShowModal(true);
-    }
-  }, [searchParams]);
-
-  // -------------------- Check if the link comes from a conference url --------------------
-  const FadeInAnimation = {
-    animation: "OpacityFrames linear",
-    animationDuration: "2s",
-    animationIterationCount: "1",
-    animationFillMode: "backwards",
-  };
   return (
     <>
-      <Modal isVisible={showModal} setIsVisible={setShowModal} />
-      <section className="flex flex-col justify-around items-center lg:px-0 py-10 md:py-20 lg:pt-20 2xl:pt-30 lg:pb-10 xl:pb-5 w-screen h-[98svh]">
-        {/* ---------- Backgrounds ----------   */}
-        <>
-          <div className="top-0 absolute w-screen h-screen object-fill overflow-visible">
-            <NoiseBackground />
-          </div>
+      <ConferenceModalTrigger />
+      <section className="relative flex flex-col justify-between items-center pt-24 pb-10 md:pt-28 md:pb-12 w-full min-h-[92svh] overflow-hidden">
+        {/* Backgrounds */}
+        <div
+          aria-hidden="true"
+          className="inset-0 absolute w-full h-full pointer-events-none"
+        >
+          <NoiseBackground />
+        </div>
+        <div
+          aria-hidden="true"
+          className="inset-0 absolute w-full h-full pointer-events-none"
+        >
+          <GlowBackground left />
+        </div>
 
-          <div className="top-0 left-0 absolute w-screen h-screen object-fill">
-            <GlowBackground left />
-          </div>
-        </>
-
-        {/* ---------- Content ----------   */}
-        <div className="relative flex md:flex-row flex-col-reverse justify-center md:justify-between gap-5 md:gap-0 md:mx-auto p-5 md:px-0 md:w-11/12 lg:w-3/4 h-full">
+        {/* Main Content */}
+        <div className="z-10 relative flex md:flex-row flex-col-reverse justify-center md:justify-between items-center gap-8 mx-auto px-5 md:px-0 w-full md:w-11/12 lg:w-3/4 my-auto">
           {/* Text */}
-          <div className="flex flex-col justify-center w-full md:w-6/12">
-            <div
-              className="mb-3 md:mb-4 w-fit"
-              style={{
-                ...FadeInAnimation,
-                animationDelay: ".6s",
-              }}
-            >
-              <h1 className="flex flex-row gap-3 bg-black/30 px-5 py-2 border border-primary2-500 rounded-full w-fit">
-                <span className="bg-primary2-500 my-auto rounded-full w-3 h-3" />
+          <div className="flex flex-col justify-center w-full md:w-7/12">
+            <div className="mb-4 w-fit" style={fastFade(0.05)}>
+              <p className="flex flex-row items-center gap-2.5 bg-black/40 px-4 py-2 border border-primary2-500 rounded-full w-fit text-xs sm:text-sm uppercase tracking-wider">
+                <span
+                  aria-hidden="true"
+                  className="bg-primary2-500 rounded-full w-2.5 h-2.5 shrink-0"
+                />
                 <span className="text-white">{t("pre-title")}</span>
-              </h1>
+              </p>
             </div>
-            <h2
-              className="mb-6 md:mb-8"
-              style={{
-                ...FadeInAnimation,
-                animationDelay: ".7s",
-              }}
+
+            <h1
+              className="mb-5 font-semibold text-white text-3xl sm:text-5xl lg:text-6xl leading-tight"
+              style={fastFade(0.12)}
             >
-              <span className="font-normal text-white text-5xl md:text-7xl">
-                {t("title.0")}
-              </span>
-              <span className="font-normal text-primary2-500 text-5xl md:text-7xl">
-                {t("title.1")}
-              </span>
-            </h2>
-            {/* Body */}
+              <span>{t("title.0")}</span>
+              <span className="text-primary2-500">{t("title.1")}</span>
+            </h1>
+
             <p
-              className="mb-7 md:mb-10"
-              style={{
-                ...FadeInAnimation,
-                animationDelay: ".8s",
-              }}
+              className="mb-8 max-w-xl text-neutral2-200 text-base md:text-xl leading-relaxed"
+              style={fastFade(0.18)}
             >
               {t("text")}
             </p>
-            {/* Buttons  */}
+
+            {/* Buttons */}
             <div
-              className="flex flex-row gap-5"
-              style={{
-                ...FadeInAnimation,
-                animationDelay: ".9s",
-              }}
+              className="flex sm:flex-row flex-col gap-4"
+              style={fastFade(0.24)}
             >
               <Link
-                href="/"
-                className="group flex flex-row justify-center items-center gap-2 bg-primary2-500 p-2 md:p-3 rounded-xl w-full text-center uppercase duration-500"
+                href="#section-who-we-are"
+                className="group flex flex-row justify-center items-center gap-2 bg-primary2-500 hover:bg-primary2-600 px-6 py-3.5 rounded-xl font-semibold text-white text-sm md:text-base text-center uppercase transition-colors duration-200"
               >
-                <span className="text-sm md:text-lg">{t("buttons.0")}</span>
-                <LongArrow className="my-auto rotate-90 group-hover:translate-x-2 duration-500" />
+                <span>{t("buttons.0")}</span>
+                <LongArrow className="my-auto rotate-90 group-hover:translate-x-1 transition-transform duration-200" />
               </Link>
               <Link
-                href={leadershipLink}
-                className="group flex flex-row justify-center items-center gap-2 bg-black hover:bg-primary2-500 p-2 md:p-3 border border-primary2-500 rounded-xl w-full text-center uppercase duration-500"
+                href="#section-leadership"
+                className="group flex flex-row justify-center items-center gap-2 bg-black/60 hover:bg-primary2-500 px-6 py-3.5 border border-primary2-500 rounded-xl font-medium text-white text-sm md:text-base text-center uppercase transition-colors duration-200"
               >
-                <span className="text-sm md:text-lg">{t("buttons.1")}</span>
-                <LongArrow className="my-auto rotate-90 group-hover:translate-x-2 duration-500" />
+                <span>{t("buttons.1")}</span>
+                <LongArrow className="my-auto rotate-90 group-hover:translate-x-1 transition-transform duration-200" />
               </Link>
             </div>
           </div>
-          {/* Icon */}
+
+          {/* Circular Emblem */}
           <div
-            className="flex mx-auto md:mx-0 p-1 w-3/4 md:w-5/12"
-            style={{
-              ...FadeInAnimation,
-              animationDelay: ".5s",
-            }}
+            className="flex justify-center items-center w-3/5 sm:w-1/2 md:w-5/12"
+            style={fastFade(0.08)}
           >
-            <div className="relative mx-auto my-auto w-2/3 aspect-square">
-              {/* Glow Effect */}
+            <div className="relative w-full max-w-[260px] md:max-w-[320px] aspect-square">
               <svg
+                aria-hidden="true"
                 className="z-0 absolute inset-0 opacity-50 w-full h-full overflow-visible pointer-events-none"
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <defs>
-                  <radialGradient id="heroGlow">
+                  <radialGradient id="aboutHeroGlow">
                     <stop offset="0%" stopColor="#f9f0ea" stopOpacity="0.7" />
                     <stop
                       offset="40%"
-                      stopColor="var(--color-primary2-500, #3b82f6)"
+                      stopColor="var(--color-primary2-500, #c77826)"
                       stopOpacity="0.3"
                     />
                     <stop
@@ -144,22 +111,15 @@ export const AboutUsHero = () => {
                     />
                   </radialGradient>
                 </defs>
-
-                <circle
-                  cx={`50%`}
-                  cy={`50%`}
-                  r="60%"
-                  fill="url(#heroGlow)"
-                  className="transition-all ease-out"
-                />
+                <circle cx="50%" cy="50%" r="60%" fill="url(#aboutHeroGlow)" />
               </svg>
-              {/* Inner, center image */}
+
               <Image
                 src="/branding/circular_logo.svg"
-                alt="hero"
-                width={1000}
-                height={1000}
-                className="absolute"
+                alt=""
+                width={600}
+                height={600}
+                className="inset-0 absolute w-full h-full"
                 style={{
                   maskImage:
                     "radial-gradient(circle, black 50%, transparent 30%)",
@@ -167,19 +127,18 @@ export const AboutUsHero = () => {
                     "radial-gradient(circle, black 50%, transparent 30%)",
                 }}
               />
-              {/* Spinning, outer image */}
               <Image
                 src="/branding/circular_logo.svg"
-                alt="hero"
-                width={1000}
-                height={1000}
-                className="absolute animate-spin"
+                alt=""
+                width={600}
+                height={600}
+                className="inset-0 absolute w-full h-full animate-spin"
                 style={{
                   maskImage:
                     "radial-gradient(circle, transparent 50%, black 30%)",
                   WebkitMaskImage:
                     "radial-gradient(circle, transparent 50%, black 30%)",
-                  animationDuration: "60s",
+                  animationDuration: "45s",
                   transformOrigin: "center",
                 }}
               />
@@ -187,28 +146,31 @@ export const AboutUsHero = () => {
           </div>
         </div>
 
-        {/* ---------- Footer ----------   */}
-        <div className="bg-white/20 my-5 w-11/12 lg:w-3/4 h-0.5" />
-        <div className="flex flex-row justify-between md:p-0 px-5 w-full md:w-11/12 lg:w-3/4 text-neutral2-500">
-          <Link
-            href={whoWeAreLink}
-            className="group z-10 flex flex-row gap-2 my-auto"
-          >
-            <span>{t("footer.meet_us")}</span>
-            <ArrowSimpleDown
-              className="my-auto w-4 h-4 group-hover:animate-bounce duration-1000"
-              color="var(--color-primary2-500)"
-            />
-          </Link>
-          <div className="flex md:flex-row flex-col gap-0 md:gap-7">
-            <p className="text-center">{t("footer.personal_branding")}</p>
-            <p className="hidden md:block bg-neutral2-500 my-auto rounded-full w-1 h-1" />
-            <p className="text-center">{t("footer.business_branding")}</p>
+        {/* Bottom Strip */}
+        <div className="z-10 relative flex flex-col items-center gap-4 mt-8 px-5 md:px-0 w-full md:w-11/12 lg:w-3/4">
+          <div className="bg-white/15 w-full h-px" />
+          <div className="flex flex-row justify-between items-center gap-4 w-full text-neutral2-400 text-xs sm:text-sm">
+            <Link
+              href="#section-who-we-are"
+              className="group flex flex-row items-center gap-2 hover:text-white transition-colors duration-200"
+            >
+              <span>{t("footer.meet_us")}</span>
+              <ArrowSimpleDown
+                className="w-3.5 h-3.5 group-hover:translate-y-0.5 transition-transform duration-200"
+                color="var(--color-primary2-500)"
+              />
+            </Link>
+            <div className="flex sm:flex-row flex-col items-end sm:items-center gap-1 sm:gap-5">
+              <span>{t("footer.personal_branding")}</span>
+              <span
+                aria-hidden="true"
+                className="hidden sm:block bg-neutral2-500 rounded-full w-1 h-1"
+              />
+              <span>{t("footer.business_branding")}</span>
+            </div>
           </div>
         </div>
       </section>
     </>
   );
 };
-
-//
