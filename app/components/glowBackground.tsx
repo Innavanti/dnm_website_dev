@@ -31,7 +31,7 @@ const GlowBackground = ({ left = false }: { left?: boolean }) => {
           attributeName="r"
           from="0%"
           to="50%"
-          dur="1.5s"
+          dur="0.65s"
           repeatCount="1"
           fill="freeze"
         />
@@ -49,7 +49,7 @@ const GlowBackground = ({ left = false }: { left?: boolean }) => {
           attributeName="rx"
           from="0%"
           to="120%"
-          dur="1s"
+          dur="0.5s"
           repeatCount="1"
           fill="freeze"
         />
@@ -57,7 +57,7 @@ const GlowBackground = ({ left = false }: { left?: boolean }) => {
           attributeName="ry"
           from="0%"
           to="60%"
-          dur="2.5s"
+          dur="0.95s"
           fill="freeze"
           repeatCount="1"
         />

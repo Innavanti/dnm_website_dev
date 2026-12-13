@@ -25,7 +25,8 @@
   "home": {
     "section_hero": {
       "eyebrow": "Executive Personal Branding para C-Suite",
-      "title": "Tu marca, dirigida.",
+      "title": ["Executive Personal Branding", "para C-Suite"],
+      "subtitle": "Tu marca, dirigida.",
       "text": "Dirigimos la marca del C-Suite como activo estratégico del negocio. Con disciplina consultiva. Con grado fílmico.",
       "buttons": ["Agendar diagnóstico", "Ver casos"]
     },
@@ -124,6 +125,30 @@
       "prev": "Anterior",
       "next": "Siguiente",
       "cases": [
+        {
+          "id": "pepe",
+          "tag": "Marca personal · Arquitectura residencial",
+          "name": "Arquitecto José Garnica",
+          "logo": "",
+          "background_image": "/cases/background_garnica1.png",
+          "alt": "Retrato del Arquitecto José Garnica",
+          "profile": "Arquitecto fundador con autoría propia en arquitectura residencial premium.",
+          "direction": "Dirección de marca personal y posicionamiento editorial.",
+          "result": "Autoría editorial materializada como referente del sector arquitectónico.",
+          "metric": ""
+        },
+        {
+          "id": "jgs",
+          "tag": "Marca corporativa · Arquitectura y diseño",
+          "name": "JGS",
+          "logo": "/cases/logo_jgs.svg",
+          "background_image": "/cases/background_jgs1.png",
+          "alt": "Proyecto arquitectónico JGS",
+          "profile": "Estudio de arquitectura y diseño con trayectoria residencial y corporativa.",
+          "direction": "Evolución de identidad técnica hacia una marca de diseño y autoría propia.",
+          "result": "Posicionamiento consolidado como firma de arquitectura de autor.",
+          "metric": ""
+        },
         {
           "id": "montes_oca",
           "tag": "Marca personal · Liderazgo empresarial",

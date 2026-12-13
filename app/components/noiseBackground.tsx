@@ -53,7 +53,7 @@ const NoiseBackground = () => {
           attributeName="opacity"
           from="0"
           to=".040"
-          dur="2s"
+          dur="0.7s"
           repeatCount="1"
           fill="freeze"
         />
@@ -71,7 +71,7 @@ const NoiseBackground = () => {
           attributeName="opacity"
           from="0"
           to=".05"
-          dur="2s"
+          dur="0.7s"
           repeatCount="1"
           fill="freeze"
         />

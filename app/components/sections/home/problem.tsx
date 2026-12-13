@@ -9,55 +9,93 @@ export const Problem = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const { intersecting } = useElementIntersectsScreen(sectionRef);
 
+  const AnimationA = {
+    transformOrigin: "50% 60%",
+    animation: "OpacityFrames ease-out",
+    animationDuration: "0.45s",
+    animationIterationCount: "1",
+    animationFillMode: "backwards",
+  };
+
+  const AnimationB = {
+    transformOrigin: "50% 60%",
+    animation: "GrowInHorizontal ease-out",
+    animationDuration: "0.5s",
+    animationIterationCount: "1",
+    animationFillMode: "backwards",
+  };
+
   const points = [t("points.0"), t("points.1"), t("points.2")];
 
   return (
     <section
       ref={sectionRef}
       id="section-problem"
-      className="relative flex flex-col gap-8 mx-auto px-5 lg:px-0 py-12 md:py-20 w-full"
-      style={
-        intersecting
-          ? { animation: "SlideFromBottom 0.35s ease-out 1 backwards" }
-          : { opacity: 0 }
-      }
+      className="relative flex flex-col justify-around gap-7 xl:gap-9 bg-black mx-auto px-4 md:px-0 pt-8 pb-16 w-full"
     >
-      <div className="flex flex-col gap-4 max-w-3xl">
-        <p className="eyebrow">{t("eyebrow")}</p>
-        <h2 className="normal-case leading-tight">
-          <span className="text-white">{t("title.0")}</span>
+      {/* Title */}
+      <div
+        className="flex flex-col gap-5 w-full md:w-3/4 text-neutral2-100"
+        style={intersecting ? { ...AnimationA, animationDelay: "0s" } : { opacity: 0 }}
+      >
+        <p className="prologue-title">{t("eyebrow")}</p>
+        <h2 className="font-semibold text-3xl sm:text-4xl md:text-5xl">
+          <span>{t("title.0")}</span>
           <span className="text-primary2-500">{t("title.1")}</span>
         </h2>
-        <p className="text-neutral2-300 text-base md:text-xl leading-relaxed">
-          {t("paragraph")}
-        </p>
+        <p className="text-neutral2-500 text-lg md:text-xl">{t("paragraph")}</p>
       </div>
 
+      {/* Decorative divisor matching Introduction */}
+      <div className="mr-auto w-full md:w-1/2 lg:w-3/5 h-0.5">
+        <div
+          className="bg-primary2-500/30 h-full"
+          style={
+            intersecting
+              ? { ...AnimationB, animationDelay: "0.1s" }
+              : { width: 0 }
+          }
+        />
+      </div>
+
+      {/* 3 Cost Points matching c513e05 BulletPoint styling */}
       <ul
         role="list"
-        className="gap-4 grid grid-cols-1 md:grid-cols-3 w-full"
+        className="flex lg:flex-row flex-col gap-8 w-full text-white"
+        style={
+          intersecting
+            ? { ...AnimationA, animationDelay: "0.2s" }
+            : { opacity: 0 }
+        }
       >
-        {points.map((point, idx) => (
+        {points.map((point, index) => (
           <li
-            key={`problem-point-${idx}`}
-            className="flex flex-col gap-3 bg-neutral3-900/60 p-6 border border-white/10 hover:border-primary2-500/50 rounded-xl transition-colors duration-200"
+            key={`problem-point-${index}`}
+            className="group relative flex flex-row lg:flex-col gap-4 w-full"
           >
-            <span className="font-mono text-primary2-500 text-xs uppercase tracking-widest">
-              0{idx + 1}
+            <span className="flex justify-center items-center bg-slate-900 border-2 border-primary2-500 rounded w-10 h-10 font-bold text-primary2-500 text-sm group-hover:-translate-y-2 duration-300 shrink-0">
+              0{index + 1}
             </span>
-            <p className="text-neutral1-500 text-base md:text-lg leading-snug">
+            <p className="my-auto lg:my-0 w-full text-neutral2-500 text-base lg:text-lg">
               {point}
             </p>
           </li>
         ))}
       </ul>
 
-      <div className="bg-primary1-500 p-6 md:p-8 border-l-2 border-primary2-500 rounded-r-xl max-w-3xl">
-        <p className="font-medium text-white text-base md:text-xl leading-relaxed">
+      {/* Closing Statement */}
+      <div
+        className="pl-5 border-l-2 border-primary2-500 max-w-3xl"
+        style={
+          intersecting
+            ? { ...AnimationA, animationDelay: "0.3s" }
+            : { opacity: 0 }
+        }
+      >
+        <p className="font-semibold text-white text-lg md:text-2xl">
           {t("closing")}
         </p>
       </div>
     </section>
   );
 };
-

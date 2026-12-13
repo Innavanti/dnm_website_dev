@@ -11,13 +11,21 @@ export const Introduction = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const { intersecting } = useElementIntersectsScreen(sectionRef);
 
-  const fadeStyle = (delay: number) =>
-    intersecting
-      ? {
-          animation: "OpacityFrames 0.35s ease-out 1 backwards",
-          animationDelay: `${delay}s`,
-        }
-      : { opacity: 0 };
+  const AnimationA = {
+    transformOrigin: "50% 60%",
+    animation: "OpacityFrames ease-out",
+    animationDuration: "0.45s",
+    animationIterationCount: "1",
+    animationFillMode: "backwards",
+  };
+
+  const AnimationB = {
+    transformOrigin: "50% 60%",
+    animation: "GrowInHorizontal ease-out",
+    animationDuration: "0.5s",
+    animationIterationCount: "1",
+    animationFillMode: "backwards",
+  };
 
   const bulletPoints = [
     { icon: <Compass strokeWidth={0.2} size={20} className="w-5 h-5" /> },
@@ -48,33 +56,32 @@ export const Introduction = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative flex flex-col justify-around items-center gap-8 bg-black mx-auto px-5 lg:px-0 py-12 md:py-20 w-full"
+      className="relative flex flex-col justify-around items-center gap-7 xl:gap-9 bg-black mx-auto px-4 md:px-0 pt-8 pb-20 w-full h-full"
     >
       {/* Title */}
       <div
-        className="flex flex-col gap-5 md:mr-auto w-full md:w-4/5 lg:w-3/4 text-neutral2-100"
-        style={fadeStyle(0)}
+        className="flex flex-col gap-7 md:mr-auto w-full md:w-2/3 lg:w-3/5 text-neutral2-100"
+        style={
+          intersecting
+            ? { ...AnimationA, animationDelay: "0s" }
+            : { opacity: 0 }
+        }
       >
-        <h2 className="font-semibold text-3xl sm:text-4xl lg:text-5xl">
+        <h2 className="font-semibold text-3xl sm:text-4xl md:text-5xl">
           <span>{t("title.0")}</span>
           <span className="text-primary2-500">{t("title.1")}</span>
           <span>{t("title.2")}</span>
         </h2>
-        <p className="text-neutral2-300 text-base md:text-xl leading-relaxed">
-          {t("paragraph1")}
-        </p>
+        <p className="text-lg md:text-xl">{t("paragraph1")}</p>
       </div>
 
-      {/* Decorative divider */}
+      {/* Decorative divisor */}
       <div className="mr-auto w-full md:w-1/2 lg:w-3/5 h-0.5">
         <div
-          className="bg-primary2-500/40 h-full"
+          className="bg-primary2-500/30 h-full"
           style={
             intersecting
-              ? {
-                  animation: "GrowInHorizontal 0.4s ease-out 1 backwards",
-                  animationDelay: "0.08s",
-                }
+              ? { ...AnimationB, animationDelay: "0.1s" }
               : { width: 0 }
           }
         />
@@ -82,8 +89,12 @@ export const Introduction = () => {
 
       {/* Bullet Points */}
       <div
-        className="gap-8 grid grid-cols-1 lg:grid-cols-3 w-full text-white"
-        style={fadeStyle(0.12)}
+        className="flex lg:flex-row flex-col gap-10 mb-5 xl:mb-10 w-full h-1/3 text-white"
+        style={
+          intersecting
+            ? { ...AnimationA, animationDelay: "0.2s" }
+            : { opacity: 0 }
+        }
       >
         {bulletPoints.map(({ icon }, index) => (
           <BulletPoint
@@ -95,16 +106,30 @@ export const Introduction = () => {
         ))}
       </div>
 
-      {/* Closing Quote */}
+      {/* Quote */}
       <div
-        className="flex sm:flex-row flex-col justify-center items-center gap-2 sm:gap-3 pt-4 w-full font-bold text-2xl lg:text-4xl text-center"
-        style={fadeStyle(0.18)}
+        className="flex xl:flex-row flex-col xl:justify-center gap-3 sm:gap-5 w-full lg:w-2/3 font-bold text-2xl lg:text-4xl"
+        style={
+          intersecting
+            ? { ...AnimationA, animationDelay: "0.3s" }
+            : { opacity: 0 }
+        }
       >
-        <span className="text-neutral2-100">{t("quote1")}</span>
-        <span>
-          <span className="text-white">{t("quote2.0")}</span>
+        <p className="w-full text-neutral2-100 text-center xl:text-right">
+          <span>{t("quote1")}</span>
+        </p>
+
+        <p
+          className="w-full text-center xl:text-left sm:text-nowrap"
+          style={
+            intersecting
+              ? { ...AnimationA, animationDelay: "0.38s" }
+              : { opacity: 0 }
+          }
+        >
+          <span>{t("quote2.0")}</span>
           <span className="text-primary2-500">{t("quote2.1")}</span>
-        </span>
+        </p>
       </div>
     </section>
   );
@@ -120,18 +145,18 @@ const BulletPoint = ({
   text: string;
 }) => {
   return (
-    <div className="group relative flex flex-row lg:flex-col items-start gap-4 w-full">
-      <span className="bg-slate-900 p-2.5 border border-primary2-500 rounded-lg w-10 h-10 group-hover:-translate-y-1 transition-transform duration-200 shrink-0">
+    <p className="group relative flex flex-row lg:flex-col gap-4 w-full lg:h-fit">
+      <span className="bg-slate-900 p-2 border-2 border-primary2-500 rounded w-10 h-10 group-hover:-translate-y-2 duration-300 shrink-0">
         {icon}
       </span>
-      <div className="flex flex-col gap-2">
-        <h3 className="font-semibold text-white text-lg lg:text-2xl">
+      <span className="flex flex-col gap-1.5 lg:gap-4 w-full">
+        <span className="lg:my-auto w-full lg:h-fit font-semibold text-xl lg:text-2xl xl:text-3xl">
           {title}
-        </h3>
-        <p className="text-neutral2-400 text-sm lg:text-base leading-relaxed">
+        </span>
+        <span className="my-auto w-full lg:h-fit text-md text-neutral2-500 lg:text-lg">
           {text}
-        </p>
-      </div>
-    </div>
+        </span>
+      </span>
+    </p>
   );
 };

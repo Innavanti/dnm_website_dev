@@ -79,56 +79,80 @@ export default async function Home({
   };
 
   return (
-    <main className="relative bg-black overflow-x-hidden font-sans">
+    <main className="relative justify-center items-center bg-black dark:bg-black font-sans">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* 01 · Hero */}
-      <Hero />
+      {/* 01 · Hero (Fixed parallax preserving exact c513e05 original design) */}
+      <section id="section-hero">
+        <Hero />
+      </section>
 
-      <div className="relative flex flex-col gap-4 bg-black overflow-x-hidden">
-        <SectionSeparator />
+      {/* -------------------- FILLER -------------------- */}
+      <div
+        className="relative h-[97svh] pointer-events-none"
+        id="hero-filler"
+      />
 
-        {/* 02 · El problema */}
-        <div className="lg:mx-auto w-full lg:w-3/4">
-          <Problem />
+      <div className="z-10 relative flex flex-col gap-10 bg-black overflow-x-hidden">
+        <div className="px-2 lg:px-0">
+          <SectionSeparator />
         </div>
 
-        <SectionSeparator />
+        {/* 02 · El problema */}
+        <div className="px-2 lg:px-0 w-full">
+          <div className="lg:mx-auto lg:w-3/4">
+            <Problem />
+          </div>
+        </div>
 
         {/* 03 · Autoridad adentro. Dirección afuera. */}
-        <div className="lg:mx-auto w-full lg:w-3/4">
-          <Introduction />
+        <div className="px-2 lg:px-0 w-full">
+          <div className="lg:mx-auto lg:w-3/4">
+            <Introduction />
+          </div>
         </div>
 
         {/* 04 · Para quién es DNM (reemplaza Dirección dual) */}
-        <div className="lg:mx-auto w-full lg:w-3/4">
-          <WhoIsItFor />
+        <div className="px-2 lg:px-0">
+          <div className="lg:mx-auto lg:w-3/4">
+            <WhoIsItFor />
+          </div>
         </div>
 
         {/* 05 · El método DNM */}
-        <div className="lg:mx-auto w-full lg:w-3/4">
-          <Method />
+        <div className="relative px-2 lg:px-0">
+          <div className="lg:mx-auto lg:w-3/4">
+            <Method />
+          </div>
         </div>
 
         {/* 06 · Detrás de cada marca que funciona… */}
-        <AboutUs />
-
-        {/* 07 · Casos estratégicos */}
-        <div id="section-cases" className="xl:px-16">
-          <StrategicCases />
+        <div>
+          <AboutUs />
         </div>
 
-        {/* 08 · Manifiesto (Lo que eres merece ser visto) */}
-        <div className="lg:mx-auto w-full lg:w-3/4">
-          <BannerGlow />
+        {/* 07 · Casos estratégicos */}
+        <div className="px-2 lg:px-0 pt-10" id="section-cases">
+          <div className="xl:px-25">
+            <StrategicCases />
+          </div>
+        </div>
+
+        {/* 08 · Manifiesto (Lo que eres merece ser visto.) */}
+        <div className="px-2 lg:px-0">
+          <div className="lg:mx-auto lg:w-3/4">
+            <BannerGlow />
+          </div>
         </div>
 
         {/* 09 · Preguntas frecuentes */}
-        <div className="lg:mx-auto w-full lg:w-3/4">
-          <Faq />
+        <div className="px-2 lg:px-0">
+          <div className="lg:mx-auto lg:w-3/4">
+            <Faq />
+          </div>
         </div>
 
         {/* 10 · Contacto + formulario */}
@@ -136,7 +160,7 @@ export default async function Home({
           <ContactForm />
         </div>
 
-        {/* 11 · Footer global */}
+        {/* 11 · Footer */}
         <Footer />
       </div>
     </main>

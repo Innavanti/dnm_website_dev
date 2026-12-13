@@ -6,7 +6,6 @@ import { OurClientsBanner } from "@/app/components/sections/about_us/ourClientsB
 import { OurLeadership } from "@/app/components/sections/about_us/ourLeadership";
 import { OurPhilosophy } from "@/app/components/sections/about_us/ourPhilosophy";
 import { WhoAreWe } from "@/app/components/sections/about_us/whoAreWe";
-import { FinalCta } from "@/app/components/sections/about_us/finalCta";
 import { Method } from "@/app/components/sections/home/method";
 import { SectionSeparator } from "@/app/components/sectionSeparator";
 import { SITE_URL } from "@/app/constants/constants";
@@ -53,50 +52,47 @@ export default async function AboutUsPage({
   setRequestLocale(locale);
 
   return (
-    <main className="bg-black overflow-x-hidden font-sans">
+    <main className="justify-center items-center bg-black dark:bg-black overflow-x-hidden font-sans">
       {/* 01 · Hero */}
       <AboutUsHero />
 
       <SectionSeparator />
 
       {/* 02 · Quiénes somos */}
-      <section id="section-who-we-are" className="w-full">
+      <section id="section-who-we-are" className="px-2 lg:px-0 w-full">
         <div className="lg:mx-auto lg:w-3/4">
           <WhoAreWe />
         </div>
       </section>
 
       {/* 03 · Filosofía */}
-      <section id="section-our-philosophy" className="w-full">
+      <section className="px-2 lg:px-0" id="section-our-philosophy">
         <div className="lg:mx-auto lg:w-3/4">
           <OurPhilosophy />
         </div>
       </section>
 
-      {/* 04 · Liderazgo (Arq. José Garnica) */}
-      <section id="section-leadership" className="relative w-full">
+      {/* 04 · Liderazgo (Solo Arq. José Garnica) */}
+      <section className="relative px-2 lg:px-0" id="section-leadership">
         <div className="lg:mx-auto lg:w-3/4">
           <OurLeadership />
         </div>
       </section>
 
       {/* 05 · El método DNM */}
-      <div className="relative w-full">
+      <section className="relative px-2 lg:px-0" id="section-method-about">
         <div className="lg:mx-auto lg:w-3/4">
           <Method />
         </div>
-      </div>
+      </section>
 
       {/* 06 · Clientes */}
       <div id="section-our-clients">
         <OurClientsBanner />
       </div>
 
-      {/* 07 · CTA final */}
-      <FinalCta />
-
-      {/* 08 · Footer global */}
-      <Footer />
+      {/* 07 & 08 · CTA final original con glow animado + Footer */}
+      <Footer showCta />
     </main>
   );
 }

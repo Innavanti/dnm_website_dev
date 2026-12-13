@@ -1,16 +1,23 @@
 "use client";
 
-import Link from "next/link";
 import { useRef } from "react";
 import { useTranslations } from "next-intl";
 import { useElementIntersectsScreen } from "@/app/hooks/useElementIntersectsScreen";
-import { ArrowRightUp } from "../../icons/icons";
+import { Button } from "../../button";
 import { trackEvent } from "@/app/lib/analytics";
 
 export const WhoIsItFor = () => {
   const t = useTranslations("home.section_who_is_it_for");
   const containerRef = useRef<HTMLElement>(null);
   const { intersecting } = useElementIntersectsScreen(containerRef);
+
+  const AnimationA = {
+    transformOrigin: "50% 60%",
+    animation: "OpacityFrames ease-out",
+    animationDuration: "0.45s",
+    animationIterationCount: "1",
+    animationFillMode: "backwards",
+  };
 
   const notForItems = [
     t("col3.items.0"),
@@ -22,83 +29,97 @@ export const WhoIsItFor = () => {
     <section
       id="section-who-is-it-for"
       ref={containerRef}
-      className="relative flex flex-col gap-8 mx-auto px-5 lg:px-0 py-12 md:py-20 w-full"
-      style={
-        intersecting
-          ? { animation: "SlideFromBottom 0.35s ease-out 1 backwards" }
-          : { opacity: 0 }
-      }
+      className="relative flex flex-col gap-8 bg-black mx-auto px-4 md:px-0 py-10 md:py-16 w-full text-white"
+      style={intersecting ? { ...AnimationA, animationDelay: "0s" } : { opacity: 0 }}
     >
-      <div className="flex flex-col gap-3 max-w-3xl">
-        <p className="eyebrow">{t("eyebrow")}</p>
-        <h2 className="normal-case leading-tight">
-          <span className="text-white">{t("title.0")}</span>
+      <div className="flex flex-col gap-3 w-full">
+        <p className="prologue-title">{t("eyebrow")}</p>
+        <h2>
+          <span>{t("title.0")}</span>
           <span className="text-primary2-500">{t("title.1")}</span>
         </h2>
       </div>
 
-      <div className="gap-5 grid grid-cols-1 lg:grid-cols-3 w-full">
+      {/* Architectural Grid matching c513e05 OurPhilosophy card aesthetic */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 bg-slate-900/20 border border-white/20 divide-y lg:divide-y-0 lg:divide-x divide-white/20 w-full text-white">
         {/* Column 1 */}
-        <div className="flex flex-col gap-4 bg-primary1-500 p-6 md:p-8 border border-primary2-500/40 rounded-2xl">
-          <span className="bg-primary2-500 rounded-full w-2.5 h-2.5" />
-          <h3 className="font-semibold text-white text-xl md:text-2xl">
+        <article className="group relative flex flex-col gap-3 p-6 md:p-8 pt-10 w-full">
+          <div
+            aria-hidden="true"
+            className="inset-0 absolute bg-linear-to-b from-transparent to-white/10 opacity-0 group-hover:opacity-100 duration-300 pointer-events-none"
+          />
+          <span
+            aria-hidden="true"
+            className="top-1/3 left-0 absolute bg-primary2-500 rounded-r-2xl w-1.5 h-8 group-hover:h-12 duration-300"
+          />
+          <h3 className="relative pl-0 group-hover:pl-2 font-semibold text-xl md:text-2xl text-primary2-500 duration-300">
             {t("col1.title")}
           </h3>
-          <p className="text-neutral2-300 text-base leading-relaxed">
+          <p className="relative pt-2 text-neutral2-500 text-base lg:text-lg">
             {t("col1.text")}
           </p>
-        </div>
+        </article>
 
         {/* Column 2 */}
-        <div className="flex flex-col gap-4 bg-primary1-500 p-6 md:p-8 border border-primary2-500/40 rounded-2xl">
-          <span className="bg-primary2-500 rounded-full w-2.5 h-2.5" />
-          <h3 className="font-semibold text-white text-xl md:text-2xl">
+        <article className="group relative flex flex-col gap-3 p-6 md:p-8 pt-10 w-full">
+          <div
+            aria-hidden="true"
+            className="inset-0 absolute bg-linear-to-b from-transparent to-white/10 opacity-0 group-hover:opacity-100 duration-300 pointer-events-none"
+          />
+          <span
+            aria-hidden="true"
+            className="top-1/3 left-0 absolute bg-primary2-500 rounded-r-2xl w-1.5 h-8 group-hover:h-12 duration-300"
+          />
+          <h3 className="relative pl-0 group-hover:pl-2 font-semibold text-xl md:text-2xl text-primary2-500 duration-300">
             {t("col2.title")}
           </h3>
-          <p className="text-neutral2-300 text-base leading-relaxed">
+          <p className="relative pt-2 text-neutral2-500 text-base lg:text-lg">
             {t("col2.text")}
           </p>
-        </div>
+        </article>
 
         {/* Column 3: Not for you if... */}
-        <div className="flex flex-col gap-4 bg-neutral3-900/40 p-6 md:p-8 border border-white/15 rounded-2xl">
-          <span className="bg-neutral2-600 rounded-full w-2.5 h-2.5" />
-          <h3 className="font-semibold text-neutral2-200 text-xl md:text-2xl">
+        <article className="group relative flex flex-col gap-3 p-6 md:p-8 pt-10 w-full">
+          <div
+            aria-hidden="true"
+            className="inset-0 absolute bg-linear-to-b from-white/5 to-transparent opacity-0 group-hover:opacity-100 duration-300 pointer-events-none"
+          />
+          <span
+            aria-hidden="true"
+            className="top-1/3 left-0 absolute bg-slate-500 rounded-r-2xl w-1.5 h-8 group-hover:h-12 duration-300"
+          />
+          <h3 className="relative pl-0 group-hover:pl-2 font-semibold text-white text-xl md:text-2xl duration-300">
             {t("col3.title")}
           </h3>
-          <ul role="list" className="flex flex-col gap-3 text-neutral2-400 text-sm md:text-base">
+          <ul
+            role="list"
+            className="relative flex flex-col gap-2.5 pt-2 text-neutral2-500 text-base"
+          >
             {notForItems.map((item, idx) => (
-              <li key={`not-for-${idx}`} className="flex flex-row items-start gap-2.5">
-                <span aria-hidden="true" className="text-neutral2-500">—</span>
+              <li key={`not-for-${idx}`} className="flex flex-row items-start gap-2">
+                <span aria-hidden="true" className="text-primary2-500">—</span>
                 <span>{item}</span>
               </li>
             ))}
           </ul>
-        </div>
+        </article>
       </div>
 
-      {/* Bottom note + CTA */}
-      <div className="flex md:flex-row flex-col justify-between items-start md:items-center gap-6 bg-neutral3-900/40 p-6 border border-white/10 rounded-2xl">
-        <p className="max-w-2xl text-neutral2-300 text-sm md:text-base leading-relaxed">
+      {/* Note + CTA */}
+      <div className="flex md:flex-row flex-col justify-between items-start md:items-center gap-6 pt-2 w-full">
+        <p className="max-w-2xl text-neutral2-500 text-base md:text-lg">
           {t("note")}
         </p>
 
-        <Link
-          href="#section-contact-form"
+        <Button
+          link="#section-contact-form"
+          text={t("btn")}
+          className="bg-primary2-500"
           onClick={() =>
             trackEvent("click_agendar", { location: "who_is_it_for" })
           }
-          className="group flex flex-row justify-center items-center gap-2.5 bg-primary2-500 hover:bg-primary2-600 px-6 py-3.5 rounded-xl w-full md:w-auto font-semibold text-white text-sm uppercase shrink-0 transition-colors duration-200"
-        >
-          <span>{t("btn")}</span>
-          <ArrowRightUp
-            size={11}
-            strokeWidth={4}
-            className="group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform duration-200"
-          />
-        </Link>
+        />
       </div>
     </section>
   );
 };
-

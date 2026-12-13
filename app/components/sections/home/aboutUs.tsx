@@ -1,11 +1,10 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import Link from "next/link";
+import { Button } from "../../button";
 import Image from "next/image";
 import { useRef } from "react";
 import { useElementIntersectsScreen } from "@/app/hooks/useElementIntersectsScreen";
-import { ArrowRightUp } from "../../icons/icons";
 
 export const AboutUs = () => {
   const t = useTranslations("home.section_about_us");
@@ -13,21 +12,41 @@ export const AboutUs = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const { intersecting } = useElementIntersectsScreen(sectionRef);
 
+  const Animation = {
+    transformOrigin: "50% 60%",
+    animation: "OpacityFrames ease-out",
+    animationDuration: "0.45s",
+    animationIterationCount: "1",
+    animationFillMode: "backwards",
+  };
+  const AnimationImage = {
+    transformOrigin: "50% 60%",
+    animation: "ZoomOut ease-out",
+    animationDuration: "0.65s",
+    animationIterationCount: "1",
+    animationFillMode: "backwards",
+  };
+
   return (
     <section id="section-about-us">
       <div
+        className="relative my-10 mx-auto h-fit text-white align-middle duration-300 w-full"
         ref={sectionRef}
-        className="relative my-6 mx-auto w-full text-white"
       >
-        <div className="flex lg:flex-row flex-col items-center w-full overflow-hidden">
+        {/* Content */}
+        <div className="flex lg:flex-row flex-col drop-shadow-white w-full overflow-hidden">
           {/* Left Side - Text */}
-          <div className="relative flex flex-col gap-6 lg:gap-8 px-5 lg:px-12 py-10 lg:w-1/2">
+          <div className="relative flex flex-col gap-5 md:gap-5 lg:gap-10 my-auto px-4 lg:px-0 py-10 w-full h-full">
             <h2
-              className="flex flex-col mx-auto w-full lg:w-4/5 text-2xl sm:text-3xl lg:text-4xl text-left leading-snug"
+              className="relative flex flex-col mx-auto lg:p-3 w-4/5 lg:w-3/5 text-left"
               style={
                 intersecting
-                  ? { animation: "OpacityFrames 0.35s ease-out 1 backwards" }
-                  : { opacity: 0 }
+                  ? {
+                      ...Animation,
+                      animationDelay: "0s",
+                      fontSize: "clamp(1.75rem, 5vw, 40px)",
+                    }
+                  : { opacity: 0, fontSize: "clamp(1.75rem, 5vw, 40px)" }
               }
             >
               <span>{t("title.0")}</span>
@@ -35,43 +54,33 @@ export const AboutUs = () => {
             </h2>
 
             <div
-              className="flex flex-col items-start mx-auto w-full lg:w-4/5"
+              className="flex flex-col items-center lg:items-start mx-auto w-full lg:w-3/5 text-white"
               style={
                 intersecting
-                  ? {
-                      animation: "OpacityFrames 0.35s ease-out 1 backwards",
-                      animationDelay: "0.1s",
-                    }
+                  ? { ...Animation, animationDelay: "0.12s" }
                   : { opacity: 0 }
               }
             >
-              {/* Secondary outline button per Ficha 11 */}
-              <Link
-                href={`/${locale}/about_us#section-leadership`}
-                className="group flex flex-row items-center gap-3 bg-transparent hover:bg-primary2-500 px-8 py-4 border-2 border-primary2-500 rounded-xl font-semibold text-white text-sm md:text-base uppercase transition-colors duration-200"
-              >
-                <span>{t("btn")}</span>
-                <ArrowRightUp
-                  strokeWidth={4}
-                  size={14}
-                  className="group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform duration-200"
-                />
-              </Link>
+              <Button
+                link={`/${locale}/about_us#section-leadership`}
+                text={t("btn")}
+                className="bg-primary2-500"
+              />
             </div>
           </div>
 
-          {/* Right Side - Architectural Image */}
-          <div className="relative w-full lg:w-1/2 overflow-hidden aspect-square max-h-[560px]">
+          {/* Right Side - Image */}
+          <div className="relative lg:w-3/5 h-auto overflow-hidden ratio-square">
             <Image
               src="/home/graphic1_color.png"
               alt={t("image_alt")}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover ratio-square"
               width={1000}
               height={1000}
               style={
                 intersecting
-                  ? { animation: "ZoomOut 0.5s ease-out 1 backwards" }
-                  : { transform: "scale(105%)" }
+                  ? { ...AnimationImage, animationDelay: "0.1s" }
+                  : { transform: "scale(120%)" }
               }
             />
           </div>

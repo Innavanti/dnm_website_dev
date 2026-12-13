@@ -9,103 +9,124 @@ import { ArrowRightUp } from "../../icons/icons";
 import { ConferenceModalTrigger } from "../../conferenceModalTrigger";
 import { trackEvent } from "@/app/lib/analytics";
 
-const fastFade = (delaySeconds: number) => ({
-  animation: "OpacityFrames 0.35s ease-out 1 backwards",
-  animationDelay: `${delaySeconds}s`,
-});
-
 export const Hero = () => {
   const t = useTranslations("home.section_hero");
+
+  const AnimationA = {
+    transformOrigin: "50% 60%",
+    animation: "OpacityFrames ease-out",
+    animationDuration: "0.45s",
+    animationIterationCount: "1",
+    animationFillMode: "backwards",
+  };
 
   return (
     <>
       <ConferenceModalTrigger />
-      <section
-        id="section-hero"
-        className="relative flex flex-col justify-center items-center pt-24 pb-16 md:py-28 w-full min-h-[92svh] overflow-hidden"
-      >
-        {/* Noise Background */}
-        <div
-          aria-hidden="true"
-          className="inset-0 absolute w-full h-full pointer-events-none"
-        >
-          <NoiseBackground />
-        </div>
-
-        {/* Glow Background */}
-        <div
-          aria-hidden="true"
-          className="inset-0 absolute w-full h-full pointer-events-none"
-        >
-          <GlowBackground />
-        </div>
-
-        {/* Content */}
-        <div className="z-10 relative flex flex-col gap-6 px-5 lg:px-0 mx-auto w-full lg:w-3/4">
-          {/* Decorative Isotype */}
-          <div style={fastFade(0.05)}>
-            <Image
-              src="/branding/isotipo.svg"
-              alt=""
-              height={160}
-              width={160}
-              className="opacity-55 w-28 sm:w-36 lg:w-44 h-auto object-contain"
-              priority
-            />
-          </div>
-
-          {/* Eyebrow */}
-          <p
-            className="eyebrow mt-6 md:mt-10 text-primary2-400"
-            style={fastFade(0.12)}
-          >
-            {t("eyebrow")}
-          </p>
-
-          {/* Single Page H1 */}
-          <h1
-            className="font-semibold text-white text-4xl sm:text-5xl lg:text-6xl 2xl:text-7xl tracking-tight leading-tight"
-            style={fastFade(0.18)}
-          >
-            {t("title")}
-          </h1>
-
-          {/* Subtitle */}
-          <p
-            className="max-w-2xl text-neutral2-200 text-base sm:text-lg lg:text-xl leading-relaxed"
-            style={fastFade(0.24)}
-          >
-            {t("text")}
-          </p>
-
-          {/* CTA Buttons */}
-          <div
-            className="flex flex-wrap items-center gap-4 mt-6"
-            style={fastFade(0.3)}
-          >
-            <Link
-              href="#section-contact-form"
-              onClick={() => trackEvent("click_agendar", { location: "hero" })}
-              className="group flex flex-row items-center gap-2.5 bg-primary2-500 hover:bg-primary2-600 px-6 py-3.5 rounded-xl font-semibold text-white text-sm sm:text-base uppercase transition-colors duration-200"
+      <div className="relative">
+        {/* -------------------- ACTUAL CONTENT (Fixed parallax matching c513e05) -------------------- */}
+        <div className="top-0 left-0 fixed lg:px-0 w-screen h-[97svh]">
+          <section className="top-0 px-4 lg:px-0 lg:w-3/4 relative flex flex-col justify-around items-center py-10 md:py-20 lg:pt-20 lg:pb-10 xl:pb-5 mx-auto h-full">
+            {/* Noise Background */}
+            <div
+              aria-hidden="true"
+              className="top-0 absolute w-screen h-screen object-fill pointer-events-none"
             >
-              <span>{t("buttons.0")}</span>
-              <ArrowRightUp
-                size={11}
-                className="my-auto group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform duration-200"
-                strokeWidth={5}
-              />
-            </Link>
+              <NoiseBackground />
+            </div>
 
-            <Link
-              href="#section-cases"
-              onClick={() => trackEvent("view_casos", { location: "hero_cta" })}
-              className="flex flex-row items-center gap-2 hover:bg-primary2-500 px-6 py-3.5 border border-primary2-500 rounded-xl font-medium text-white text-sm sm:text-base uppercase transition-colors duration-200"
+            {/* Glow Background */}
+            <div
+              aria-hidden="true"
+              className="top-0 left-0 absolute w-screen h-screen object-fill pointer-events-none"
             >
-              <span>{t("buttons.1")}</span>
-            </Link>
-          </div>
+              <GlowBackground />
+            </div>
+
+            {/* Content */}
+            <div className="relative flex flex-col 2xl:gap-7 w-full">
+              {/* Isotype */}
+              <div
+                style={{
+                  ...AnimationA,
+                  animationDelay: "0.08s",
+                }}
+              >
+                <Image
+                  src="/branding/isotipo.svg"
+                  alt=""
+                  height={200}
+                  width={200}
+                  className="opacity-50 w-2/5 lg:w-1/4 h-auto object-contain duration-300"
+                  priority
+                />
+              </div>
+
+              {/* Eyebrow (preserves c513e05 uppercase 2-line display styling) */}
+              <p
+                className="flex flex-col mt-20 font-bold lg:font-semibold text-white uppercase leading-[1.4] xl:leading-15 2xl:leading-18"
+                style={{
+                  ...AnimationA,
+                  animationDelay: "0.18s",
+                }}
+              >
+                <span className="text-2xl lg:text-4xl xl:text-5xl 2xl:text-6xl">
+                  {t("title.0")}
+                </span>
+                <span className="text-2xl lg:text-4xl xl:text-5xl 2xl:text-6xl">
+                  {t("title.1")}
+                </span>
+              </p>
+
+              {/* Subtitle / Single H1 */}
+              <div
+                className="flex flex-col gap-4 mt-3 w-full"
+                style={{
+                  ...AnimationA,
+                  animationDelay: "0.28s",
+                }}
+              >
+                <h1 className="w-full font-normal text-primary2-500 text-4xl normal-case">
+                  {t("subtitle")}
+                </h1>
+
+                <p className="lg:text-xl">{t("text")}</p>
+              </div>
+
+              {/* Buttons */}
+              <div
+                className="flex flex-row gap-5 mt-18 w-full items-center"
+                style={{
+                  ...AnimationA,
+                  animationDelay: "0.38s",
+                }}
+              >
+                <Link
+                  href="#section-contact-form"
+                  onClick={() => trackEvent("click_agendar", { location: "hero" })}
+                  className="group flex flex-row items-center gap-2 bg-primary2-500 hover:bg-primary2-700 px-5 py-2 rounded-xl text-white uppercase duration-300"
+                >
+                  <span>{t("buttons.0")}</span>
+                  <ArrowRightUp
+                    size={10}
+                    className="my-auto group-hover:-translate-y-1 group-hover:translate-x-1 duration-300"
+                    strokeWidth={5}
+                  />
+                </Link>
+                <Link
+                  href="#section-cases"
+                  onClick={() =>
+                    trackEvent("view_casos", { location: "hero_cta" })
+                  }
+                  className="flex flex-row items-center gap-2 hover:bg-primary2-500 px-5 py-2 border border-primary2-500 rounded-xl text-white uppercase duration-300"
+                >
+                  <span>{t("buttons.1")}</span>
+                </Link>
+              </div>
+            </div>
+          </section>
         </div>
-      </section>
+      </div>
     </>
   );
 };

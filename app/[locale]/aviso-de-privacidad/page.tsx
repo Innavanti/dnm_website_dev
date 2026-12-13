@@ -73,7 +73,7 @@ export default async function PrivacyNoticePage({
     <main className="bg-black min-h-screen overflow-x-hidden font-sans text-white">
       <article className="flex flex-col gap-8 mx-auto px-5 pt-28 pb-20 w-full max-w-3xl">
         <header className="flex flex-col gap-3 pb-6 border-b border-white/15">
-          <p className="eyebrow">{t("eyebrow")}</p>
+          <p className="prologue-title">{t("eyebrow")}</p>
           <h1 className="font-semibold text-white text-3xl sm:text-4xl lg:text-5xl">
             {t("title")}
           </h1>
@@ -82,7 +82,14 @@ export default async function PrivacyNoticePage({
         <div className="flex flex-col gap-6 text-neutral2-200 text-base leading-relaxed">
           {sections.map((sec, idx) => (
             <section key={`privacy-sec-${idx}`} className="flex flex-col gap-1.5">
-              <h2 className="font-semibold text-white text-lg sm:text-xl normal-case">
+              <h2
+                className="font-semibold text-white text-lg sm:text-xl normal-case"
+                style={{
+                  fontSize: "1.25rem",
+                  textTransform: "none",
+                  fontWeight: 600,
+                }}
+              >
                 {sec.heading}
               </h2>
               <p className="text-neutral2-300">{renderSectionBody(sec, idx)}</p>

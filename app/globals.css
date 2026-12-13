@@ -5,7 +5,7 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   /* --- Colors --- */
-  --color-surface-base: var(--color-base);
+  --color-surface-base: var(--surface-base);
   --color-form-background: #000;
 
   /* Neutral Group */
@@ -27,6 +27,10 @@
   --color-neutral2-300: var(--color-neutral2-300);
   --color-neutral2-400: var(--color-neutral2-400);
   --color-neutral2-500: var(--color-neutral2-500);
+  --color-neutral2-600: var(--color-neutral2-600);
+  --color-neutral2-700: var(--color-neutral2-700);
+  --color-neutral2-800: var(--color-neutral2-800);
+  --color-neutral2-900: var(--color-neutral2-900);
 
   /* Primary Group */
   --color-primary1-50: var(--color-primary1-50);
@@ -84,21 +88,22 @@
   --color-info-500: var(--color-info-500);
 
   /* --- Animations (sped up) --- */
-  --animate-spotlight: spotlight 0.9s ease 0.2s 1 forwards;
-  --animate-spotlight-v2: spotlightV2 0.9s ease 0.25s 1 forwards;
-  --animate-fade-in: FadeIn 200ms linear 1;
-  --animate-fade-out: FadeOut 200ms linear 1;
-  --animate-slide-left: slideLeft 0.45s ease forwards;
-  --animate-radar: RadarRotation 4s linear infinite forwards;
-  --animate-left-scroll: infinite-scroll 15s linear infinite;
+  --animate-spotlight: spotlight 0.8s ease 0.15s 1 forwards;
+  --animate-spotlight-v2: spotlightV2 0.8s ease 0.2s 1 forwards;
+  --animate-fade-in: FadeIn 180ms linear 1;
+  --animate-fade-out: FadeOut 180ms linear 1;
+  --animate-slide-left: slideLeft 0.35s ease forwards;
+  --animate-radar: RadarRotation 3.5s linear infinite forwards;
+  --animate-left-scroll: infinite-scroll 12s linear infinite;
   --animate-upside-down: upsideDown 0.2s linear forwards;
 }
 
 :root {
+  color-scheme: dark;
   --background: #0a0a0a;
   --foreground: #ededed;
 
-  --color-base: #121211;
+  --surface-base: #121211;
   /* neutral 1 */
   --color-neutral1-50: #fefefe;
   --color-neutral1-100: #fcfcfb;
@@ -181,10 +186,87 @@
   --color-secundary2-900: #070605;
 }
 
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --foreground: #ededed;
+
+  --surface-base: #121211;
+  /* neutral 1 */
+  --color-neutral1-50: #fefefe;
+  --color-neutral1-100: #fcfcfb;
+  --color-neutral1-200: #fafaf9;
+  --color-neutral1-300: #f8f8f7;
+  --color-neutral1-400: #f7f7f5;
+  --color-neutral1-500: #f5f5f3;
+  --color-neutral1-600: #dfdfdd;
+  --color-neutral1-700: #aeaead;
+  --color-neutral1-800: #878786;
+  --color-neutral1-900: #676766;
+  /* Neutral 2  */
+  --color-neutral2-50: #f8f8f7;
+  --color-neutral2-100: #e8e8e7;
+  --color-neutral2-200: #dddddc;
+  --color-neutral2-300: #cdcdcc;
+  --color-neutral2-400: #c3c3c2;
+  --color-neutral2-500: #b4b4b3;
+  --color-neutral2-600: #a4a4a3;
+  --color-neutral2-700: #80807f;
+  --color-neutral2-800: #636362;
+  --color-neutral2-900: #4c4c4b;
+
+  /* Primary 1 */
+  --color-primary1-50: #e9e8e7;
+  --color-primary1-100: #b9b7b6;
+  --color-primary1-200: #989592;
+  --color-primary1-300: #686460;
+  --color-primary1-400: #4b4641;
+  --color-primary1-500: #1e1812;
+  --color-primary1-600: #1b1610;
+  --color-primary1-700: #15110d;
+  --color-primary1-800: #110d0a;
+  --color-primary1-900: #0d0a08;
+  /* Primary 2 */
+  --color-primary2-50: #f9f2e9;
+  --color-primary2-100: #eed5bc;
+  --color-primary2-200: #e5c19b;
+  --color-primary2-300: #d9a56e;
+  --color-primary2-400: #cf8655;
+  --color-primary2-500: #c77826;
+  --color-primary2-600: #b15f27;
+  --color-primary2-700: #8a4a1f;
+  --color-primary2-800: #6b3918;
+  --color-primary2-900: #522c12;
+
+  /* Secundary 1 */
+  --color-secundary1-50: #e7e7e7;
+  --color-secundary1-100: #b4b4b3;
+  --color-secundary1-200: #90908e;
+  --color-secundary1-300: #5d5d5b;
+  --color-secundary1-400: #3d3d3b;
+  --color-secundary1-500: #0d0d0a;
+  --color-secundary1-600: #0c0c09;
+  --color-secundary1-700: #090907;
+  --color-secundary1-800: #070706;
+  --color-secundary1-900: #050504;
+
+  /* Secundary 2 */
+  --color-secundary2-50: #fffdfb;
+  --color-secundary2-100: #fef8f2;
+  --color-secundary2-200: #fdf5ec;
+  --color-secundary2-300: #fcf0e4;
+  --color-secundary2-400: #fcedde;
+  --color-secundary2-500: #fbe9d6;
+  --color-secundary2-600: #e4d4c3;
+  --color-secundary2-700: #b2a598;
+  --color-secundary2-800: #8a8076;
+  --color-secundary2-900: #69625a;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
 }
 
 button,
@@ -194,39 +276,83 @@ textarea {
   font-family: inherit;
 }
 
-/* ---------------------------------------- Eyebrow & Headings ---------------------------------------- */
-.eyebrow {
-  font-size: 0.875rem;
-  line-height: 1.4;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-primary2-500);
-  font-weight: 500;
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff;
+  -webkit-box-shadow: 0 0 0px 1000px #111827 inset !important;
+  box-shadow: 0 0 0px 1000px #111827 inset !important;
+  transition: background-color 9999s ease-in-out 0s;
 }
 
-@media (min-width: 768px) {
-  .eyebrow {
+/* ---------------------------------------- Custom Classes ---------------------------------------- */
+/* >>>>> Title Prologues Class (matches original c513e05 h1 visually without multiple H1s) <<<<< */
+.prologue-title {
+  font-size: 1rem;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--color-primary2-500);
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .prologue-title {
     font-size: 1rem;
   }
 }
 
+@media (min-width: 768px) {
+  .prologue-title {
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .prologue-title {
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .prologue-title {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .prologue-title {
+    font-size: 1.25rem;
+  }
+}
+
+/* >>>>>>>>>> Titles Class <<<<<<<<<< */
 h2 {
   font-weight: 600;
-  font-size: 1.5rem;
-  line-height: 1.25;
+  font-size: 1.25rem;
+  line-height: 1.4;
   color: white;
   text-transform: uppercase;
 }
 
 @media (min-width: 640px) {
   h2 {
-    font-size: 1.875rem;
+    font-size: 1.875rem; /* text-3xl */
   }
 }
 
 @media (min-width: 768px) {
   h2 {
-    font-size: 2.25rem;
+    font-size: 2.25rem; /* text-4xl */
+  }
+}
+
+@media (min-width: 1024px) {
+  h2 {
+    font-size: 2.25rem; /* text-5xl */
   }
 }
 
@@ -245,20 +371,8 @@ h2 {
   display: none;
 }
 
-.dnm-accordion details::details-content {
-  interpolate-size: allow-keywords;
-  overflow: clip;
-  contain: layout;
-}
-
-.dnm-accordion details:not([open])::details-content {
-  block-size: 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .dnm-accordion details::details-content {
-    transition: block-size 0.25s ease-out, content-visibility 0.25s ease-out allow-discrete;
-  }
+.dnm-accordion details[open] .faq-answer {
+  animation: OpacityFrames 0.2s ease-out 1;
 }
 
 /* ---------------------------------------- ANIMATIONS ---------------------------------------- */
@@ -303,7 +417,7 @@ h2 {
 @keyframes slideFromRight {
   0% {
     opacity: 0;
-    transform: translate(30%, 0%);
+    transform: translate(100%, 0%);
   }
   100% {
     opacity: 1;
@@ -359,17 +473,18 @@ h2 {
   }
 }
 
+/* >>>>>>>>>> Contact Form Animations <<<<<<<<<< */
 @keyframes FlashBang {
   0% {
     opacity: 0;
-    transform: scale(0.6, 0.7);
+    transform: scale(0.2, 0.5);
   }
   50% {
-    opacity: 0.7;
-    transform: scale(1.1, 1.2);
+    opacity: 1;
+    transform: scale(1.5, 2);
   }
   100% {
-    opacity: 0.4;
+    opacity: 0.5;
     transform: scale(1, 1);
   }
 }
@@ -377,7 +492,7 @@ h2 {
 @keyframes SlideFromBottom {
   0% {
     opacity: 0;
-    transform: translate(0%, 20px);
+    transform: translate(0%, 50%);
   }
   100% {
     opacity: 1;
@@ -387,11 +502,22 @@ h2 {
 
 @keyframes ZoomOut {
   0% {
-    transform: scale(108%);
+    transform: scale(120%);
   }
   100% {
     transform: scale(100%);
   }
+}
+
+/* -------------------- FIGMA STYLES -------------------- */
+.Title {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 900;
+  font-size: 3.5rem;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 @media (prefers-reduced-motion: reduce) {
